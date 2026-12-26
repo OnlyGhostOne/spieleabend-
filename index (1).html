@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mexican Train 2027</title>
+<meta name="claude:search" content="Punktezettel für das Domino-Spiel Mexican Train. Man trägt pro Monat die Punkte jeder Runde ein und sieht Summen, Monatssieger und Gesamtwertung. Dazu Datum, Notiz, Rückgängig, Statistik und eine Planung für den nächsten Abend. Große Felder in Spielerfarben, fürs Handy gemacht.">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:dark;--bg:#08120d;--card:#121e17;--ink:#fff;--mute:#9fb0a6;--line:#26362c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:12px}
+h1{font-size:1.5rem;margin:4px 0 12px}
+button,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.bar{display:flex;gap:8px;margin-bottom:10px}.bar>*{flex:1}
+.g{display:grid;grid-template-columns:2.2em repeat(5,minmax(0,1fr));gap:5px;margin-bottom:6px}
+.n{display:grid;place-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px}.foot .n{border:0;background:none}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}header h1{margin:0;font-size:1.3rem}
+#keep{background:#16a34a;border-color:#22c55e;font-weight:700}#del{flex:0 0 3em;background:#2a1414;border-color:#5b2323}button:disabled{opacity:.45}
+.head,.foot{position:sticky;background:var(--bg);padding:6px 0;z-index:2}
+.head{top:env(safe-area-inset-top,0)}.foot{bottom:0;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+.p{background:var(--c);color:#fff;border-radius:8px;text-align:center;padding:6px 0;font-size:.78rem;font-weight:700;overflow:hidden}
+.p b{display:block;font-size:1.3rem}
+.r{margin:10px 0 0;font-size:.85rem;color:var(--mute)}
+input{width:100%;min-width:0;text-align:center;font:600 1.2rem system-ui,sans-serif;padding:10px 0;color:var(--ink);background:color-mix(in srgb,var(--c) 18%,var(--card));border:2px solid var(--c);border-radius:10px}
+.row{display:flex;align-items:center;gap:12px;background:var(--card);border-left:10px solid var(--c);border-radius:8px;padding:10px 12px;margin-bottom:8px}
+.row strong{font-size:1.5rem;width:1.4em}.row div{flex:1}.row small{display:block;color:var(--mute)}
+textarea{width:100%;height:70px;margin:8px 0;font-size:.8rem}
+[hidden]{display:none!important}
+.t{text-align:left;font:inherit;padding:10px;border:1px solid var(--line);margin-bottom:6px}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:10px}summary{font-weight:700}details .t{margin:6px 0 0}
+#cup{text-align:center;font-size:1.4rem;font-weight:700;margin:8px 0 14px}#cup span{display:block;font-size:3.5rem}
+@media print{
+#next,#undo,#del,#keep{display:none}.t{padding:2px 6px;margin:3px 0}
+@page{size:A4 portrait;margin:8mm}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+:root,body{padding:0;background:#fff;color-scheme:light;--bg:#fff;--card:#fff;--ink:#000;--mute:#444;--line:#999}
+main{padding:0}
+h1{font-size:1.2rem;margin:0 0 6px}
+#t1,#t2,#add,#total h2,#save,#load,#box,#msg{display:none}
+.bar{margin-bottom:4px}
+select{padding:2px 6px;appearance:none}
+.head,.foot{position:static;padding:3px 0}
+.r{margin:4px 0 0;font-size:.75rem;line-height:1.2}
+input{padding:4px 0;font-size:1rem}
+#rounds,.g{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<main>
+<header><h1>🚂 Mexican Train 2027</h1><button id="keep">💾 Speichern</button></header>
+<p id="net" class="r" role="status">Verbinde …</p>
+<details id="next"><summary>Nächster Abend</summary>
+<input class="t" data-n="nf" placeholder="Was gibt es? (sagt der Sieger)" aria-label="Essen">
+<input class="t" data-n="nw" placeholder="Wo wird gespielt?" aria-label="Ort">
+<input class="t" data-n="nd" placeholder="Wann?" aria-label="Termin">
+</details>
+<div class="bar"><button id="t1" aria-pressed="true">Runden</button><button id="t2" aria-pressed="false">Gesamtwertung</button></div>
+<section id="play">
+<div class="bar"><select id="month" aria-label="Monat"></select><select id="game" aria-label="Spiel"></select><button id="add">+ Neues Spiel</button></div>
+<div class="bar"><input class="t" type="date" id="date" aria-label="Datum des Spiels"><button id="undo">↶ Rückgängig</button><button id="del" aria-label="Spiel löschen">🗑️</button></div>
+<div class="g head" id="head"></div>
+<div id="rounds"></div>
+<input class="t" id="note" placeholder="Notiz zum Spiel" aria-label="Notiz" style="margin-top:10px">
+<div class="g foot" id="foot"></div>
+</section>
+<section id="total" hidden>
+<div id="cup"></div>
+<div id="rank"></div>
+<p id="stats"></p>
+<p class="r">Wenigste Punkte im Schnitt pro Spiel gewinnt.</p>
+<h2>Sicherung</h2>
+<div class="bar"><button id="save">Sicherung kopieren</button><button id="load">Einfügen & laden</button></div>
+<textarea id="box" aria-label="Sicherungstext" placeholder="Zum Wiederherstellen den gesicherten Text hier einfügen"></textarea>
+<div id="msg" role="status"></div>
+</section>
+</main>
+<script>
+const P=[["Gudrun","#ef4444"],["Jasmin","#3b82f6"],["Kevin","#22c55e"],["Corinna","#a855f7"],["Uwe","#f97316"]];
+const M="Januar Februar März April Mai Juni Juli August September Oktober November Dezember".split(" ");
+const KEY="mexicantrain2027",$=id=>document.getElementById(id);
+let data={},armed=false;
+try{data=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}window.sync?.()};
+const val=(m,r,p)=>{const v=data[m+"-"+r+"-"+p];return v===undefined||v===""?null:+v};
+function sum(m,p){let s=null;for(let r=0;r<13;r++){const v=val(m,r,p);if(v!==null)s=(s||0)+v}return s}
+const card=(p,t)=>`<div class="p" style="--c:${P[p][1]}">${P[p][0]}${t===undefined?"":`<b>${t}</b>`}</div>`;
+const cur=()=>+$("month").value+12*+$("game").value;
+function games(){const m=+$("month").value;let n=Math.max(1,+data["g"+m]||1);for(const k in data){const i=parseInt(k,10);if(data[k]!==""&&i%12===m)n=Math.max(n,Math.floor(i/12)+1)}return n}
+function fill(g){$("game").innerHTML=Array.from({length:games()},(_,i)=>`<option value="${i}">Spiel ${i+1}</option>`).join("");$("game").value=g;draw()}
+const foot=()=>{$("foot").innerHTML='<b class="n">Σ</b>'+P.map((_,p)=>card(p,sum(cur(),p)??"–")).join("");$("undo").disabled=!hist.some(h=>h[0])};
+function draw(){
+const m=cur();
+$("rounds").innerHTML=Array.from({length:13},(_,r)=>`<div class="g"><b class="n">${12-r}</b>${P.map((x,p)=>`<input placeholder="–" style="--c:${x[1]}" inputmode="numeric" maxlength="3" data-k="${m}-${r}-${p}" value="${val(m,r,p)??""}" aria-label="${x[0]}, Doppel ${12-r}">`).join("")}</div>`).join("");
+$("date").value=data["t"+m+"d"]||"";$("note").value=data["t"+m+"n"]||"";
+foot()}
+function extras(s){
+const lead=s.filter(o=>o.n&&o.avg===s[0].avg).map(o=>P[o.p][0]);
+$("cup").innerHTML=lead.length?`<span>🏆</span>${lead.join(" und ")} ${lead.length>1?"führen":"führt"}`:"Noch kein Spiel eingetragen";
+const w=Math.max(...s.map(o=>o.w));let best=null,who=[];
+for(let i=0;i<600;i++)P.forEach((x,p)=>{for(let r=0;r<13;r++)if(val(i,r,p)===null)return;const v=sum(i,p);if(best===null||v<best){best=v;who=[x[0]]}else if(v===best&&!who.includes(x[0]))who.push(x[0])});
+$("stats").innerHTML=(w?`Meiste Siege: ${s.filter(o=>o.w===w).map(o=>P[o.p][0]).join(", ")} (${w})<br>`:"")+(best===null?"Bestes Einzelspiel: erst, wenn von Doppel 12 bis Doppel 0 alles eingetragen ist":`Bestes Einzelspiel: ${who.join(", ")} mit ${best} Punkten`)}
+function ranking(){
+const s=P.map((x,p)=>({p,sum:0,n:0,w:0}));
+[...new Set(Object.keys(data).map(k=>parseInt(k,10)).filter(i=>i>=0))].forEach(m=>{const t=P.map((x,p)=>sum(m,p)),have=t.filter(v=>v!==null);if(!have.length)return;const min=Math.min(...have);
+t.forEach((v,p)=>{if(v===null)return;s[p].sum+=v;s[p].n++;if(v===min)s[p].w++})});
+s.forEach(o=>o.avg=o.n?o.sum/o.n:Infinity);s.sort((a,b)=>a.avg-b.avg||0);
+extras(s);
+$("rank").innerHTML=s.map(o=>`<div class="row" style="--c:${P[o.p][1]}"><strong>${o.n?1+s.filter(q=>q.avg<o.avg).length+".":"–"}</strong><div><b>${P[o.p][0]}</b><small>${o.sum} Punkte, ${o.n} Spiele, ${o.w} Siege</small></div><b>${o.n?o.avg.toFixed(1).replace(".",","):""}</b></div>`).join("")}
+function tab(t){$("play").hidden=t;$("total").hidden=!t;$("t1").setAttribute("aria-pressed",!t);$("t2").setAttribute("aria-pressed",t);if(t)ranking()}
+$("t1").onclick=()=>tab(false);$("t2").onclick=()=>tab(true);
+$("head").innerHTML="<span></span>"+P.map((_,p)=>card(p)).join("");
+$("month").innerHTML=M.map((n,i)=>`<option value="${i}">${n} 2027</option>`).join("");
+const now=new Date();$("month").value=now.getFullYear()===2027?now.getMonth():0;
+$("month").onchange=()=>fill(0);$("game").onchange=draw;
+$("add").onclick=()=>{const n=games();data["g"+$("month").value]=String(n+1);store();fill(n)};
+$("rounds").oninput=e=>{e.target.value=e.target.value.replace(/\D/g,"");const k=e.target.dataset.k;if(!hist.length||hist[hist.length-1][0]!==k)hist.push([k,data[k]||""]);data[k]=e.target.value;store();foot()};
+const hist=[];
+$("rounds").addEventListener("focusout",()=>hist.push([null]));
+$("undo").onclick=()=>{let h;while((h=hist.pop())&&h[0]===null);if(!h)return;data[h[0]]=h[1];store();const i=parseInt(h[0],10);$("month").value=i%12;fill(Math.floor(i/12))};
+$("date").oninput=e=>{data["t"+cur()+"d"]=e.target.value;store()};
+$("note").oninput=e=>{data["t"+cur()+"n"]=e.target.value;store()};
+const next=()=>document.querySelectorAll("[data-n]").forEach(i=>i.value=data[i.dataset.n]||"");
+$("next").oninput=e=>{data[e.target.dataset.n]=e.target.value;store()};
+next();$("next").open=!!(data.nf||data.nw||data.nd);
+$("keep").onclick=()=>{let t="✓ Gespeichert";try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){t="Ging nicht"}$("keep").textContent=t;setTimeout(()=>$("keep").textContent="💾 Speichern",2000)};
+let sure=null;
+$("del").onclick=()=>{const id=cur(),b=$("del");if(sure!==id){sure=id;b.textContent="Weg?";setTimeout(()=>{sure=null;b.textContent="🗑️"},3000);return}
+const m=+$("month").value,g=+$("game").value,n=games();for(let r=0;r<13;r++)for(let p=0;p<5;p++)delete data[id+"-"+r+"-"+p];delete data["t"+id+"d"];delete data["t"+id+"n"];const last=g>0&&g===n-1;if(last)data["g"+m]=String(g);sure=null;b.textContent="🗑️";hist.length=0;store();fill(last?g-1:g)};
+$("save").onclick=async()=>{$("box").value=JSON.stringify(data);$("box").select();
+try{await navigator.clipboard.writeText($("box").value);$("msg").textContent="Kopiert. Schick dir den Text z. B. per WhatsApp."}catch(e){$("msg").textContent="Den markierten Text bitte selbst kopieren."}};
+$("load").onclick=()=>{let d;try{d=JSON.parse($("box").value)}catch(e){}
+if(!d||typeof d!=="object"){$("msg").textContent="Bitte zuerst den gesicherten Text ins Feld einfügen.";return}
+if(!armed){armed=true;$("msg").textContent="Das ersetzt alle Punkte. Zum Bestätigen noch einmal tippen.";return}
+armed=false;data={};for(const k in d)if(/^(\d+-\d+-\d|g\d+)$/.test(k))data[k]=String(d[k]).replace(/\D/g,"");else if(/^(t\d+[dn]|n[wfd])$/.test(k))data[k]=String(d[k]);store();fill(0);ranking();next();$("msg").textContent="Sicherung geladen."};
+fill(0);
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getFirestore, doc, onSnapshot, setDoc, deleteField } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+const app=initializeApp({apiKey:"AIzaSyBEt-BsQeidw-LMZpTyGnHTvvJ3G3yY88w",authDomain:"spieleabend-4133e.firebaseapp.com",projectId:"spieleabend-4133e",storageBucket:"spieleabend-4133e.firebasestorage.app",messagingSenderId:"851512433951",appId:"1:851512433951:web:3f30769c3e52506bdf242a"});
+const ref=doc(getFirestore(app),"mexicantrain","2027"),net=document.getElementById("net");
+const start={...data};let remote={},ready=false;
+const fail=()=>net.textContent="⚠️ Nicht online gespeichert. Bitte Firestore-Regeln prüfen.";
+function push(){if(!ready)return;const c={};
+for(const k in data)if(data[k]!==remote[k])c[k]=data[k];
+for(const k in remote)if(!(k in data))c[k]=deleteField();
+if(Object.keys(c).length)setDoc(ref,c,{merge:true}).catch(fail)}
+function refresh(){const g=+$("game").value,n=games(),a=document.activeElement;
+if($("game").options.length!==n){$("game").innerHTML=Array.from({length:n},(_,i)=>`<option value="${i}">Spiel ${i+1}</option>`).join("");$("game").value=Math.min(g,n-1)}
+const id=cur();document.querySelectorAll("#rounds input").forEach(i=>{const k=id+"-"+i.dataset.k.split("-").slice(1).join("-");i.dataset.k=k;if(i!==a)i.value=data[k]??""});
+for(const [el,k] of [[$("date"),"t"+id+"d"],[$("note"),"t"+id+"n"]])if(el!==a)el.value=data[k]||"";
+document.querySelectorAll("[data-n]").forEach(i=>{if(i!==a)i.value=data[i.dataset.n]||""});
+foot();if(!$("total").hidden)ranking()}
+onSnapshot(ref,{includeMetadataChanges:true},snap=>{
+if(!snap.exists()&&snap.metadata.fromCache)return;
+remote=snap.data()||{};
+let mine={};
+if(!ready){if(snap.exists()){for(const k in data)if(data[k]!==start[k])mine[k]=data[k]}else mine={...data};ready=true}
+else if(snap.metadata.hasPendingWrites){net.textContent="☁️ Speichere …";}
+data={...remote,...mine};
+try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}
+window.sync=push;push();refresh();
+if(!snap.metadata.hasPendingWrites)net.textContent=snap.metadata.fromCache?"Offline, wird später übertragen":"☁️ Online gespeichert"},fail);
+</script>
+</body>
+</html>
