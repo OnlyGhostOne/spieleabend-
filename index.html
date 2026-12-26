@@ -1,719 +1,140 @@
+<!doctype html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mexican Train 2027</
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
-
-        body {
-            background-color: #0f1612;
-            color: #d1e8d9;
-            padding-bottom: 20px;
-        }
-
-        header {
-            background-color: #17241b;
-            padding: 15px 20px;
-            text-align: center;
-            border-bottom: 2px solid #233528;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        header h1 {
-            font-size: 1.5rem;
-            color: #fff;
-            margin-bottom: 5px;
-        }
-
-        .controls-top {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin: 15px 15px 0 15px;
-        }
-
-        select, button {
-            background-color: #1a2a20;
-            color: #fff;
-            border: 1px solid #324738;
-            padding: 10px 15px;
-            border-radius: 8px;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        select:focus {
-            outline: none;
-            border-color: #4a90e2;
-        }
-
-        .btn-new {
-            background-color: #2e7d32;
-            color: #fff;
-            font-weight: bold;
-        }
-
-        .btn-new:hover {
-            background-color: #245d27;
-        }
-
-        .sub-controls {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin: 10px 15px;
-            background: #1a2a20;
-            padding: 10px;
-            border-radius: 8px;
-            border: 1px solid #324738;
-        }
-
-        .date-input {
-            background: #0f1612;
-            border: 1px solid #233528;
-            color: #fff;
-            padding: 8px;
-            border-radius: 6px;
-            width: 140px;
-            font-size: 0.9rem;
-        }
-
-        .btn-danger {
-            background-color: #b71c1c;
-            color: #fff;
-        }
-
-        .btn-danger:hover {
-            background-color: #8e1414;
-        }
-
-        .btn-save {
-            background-color: #388e3c;
-            color: white;
-            font-weight: bold;
-            padding: 10px 20px;
-        }
-
-        .btn-save:hover {
-            background-color: #2e7d32;
-        }
-
-        .next-eve {
-            margin: 10px 15px;
-            background: #152219;
-            border: 1px solid #283a2d;
-            border-radius: 8px;
-            padding: 12px;
-        }
-
-        .next-eve-title {
-            font-weight: bold;
-            margin-bottom: 8px;
-            color: #a3c9ae;
-            font-size: 0.95rem;
-        }
-
-        .next-eve input {
-            width: 100%;
-            background: #0f1612;
-            border: 1px solid #2f4335;
-            padding: 10px;
-            border-radius: 6px;
-            color: #fff;
-            font-size: 1rem;
-        }
-
-        .players-header {
-            position: sticky;
-            top: 65px;
-            background-color: #131d16;
-            z-index: 50;
-            display: grid;
-            grid-template-columns: 35px repeat(5, 1fr);
-            gap: 5px;
-            padding: 10px 15px;
-            border-bottom: 1px solid #233528;
-        }
-
-        .player-header {
-            text-align: center;
-            font-size: 0.85rem;
-            font-weight: bold;
-            padding: 6px;
-            border-radius: 6px;
-            color: #fff;
-        }
-
-        .player-Gudrun { background-color: #7b1fa2; }
-        .player-Jasmin { background-color: #1976d2; }
-        .player-Kevin { background-color: #2e7d32; }
-        .player-Corinna { background-color: #512da8; }
-        .player-Uwe { background-color: #e65100; }
-
-        .rounds-container {
-            padding: 5px 15px;
-        }
-
-        .round-row {
-            display: grid;
-            grid-template-columns: 35px repeat(5, 1fr);
-            gap: 5px;
-            margin-bottom: 8px;
-            align-items: center;
-        }
-
-        .badge-round {
-            background-color: #1a2a20;
-            color: #a3c9ae;
-            text-align: center;
-            font-weight: bold;
-            padding: 8px 4px;
-            border-radius: 6px;
-            border: 1px solid #2d4133;
-            font-size: 0.9rem;
-        }
-
-        .round-row input {
-            width: 100%;
-            height: 44px;
-            text-align: center;
-            background-color: #16201a;
-            border: 1px solid #253329;
-            border-radius: 6px;
-            color: #fff;
-            font-size: 1.1rem;
-        }
-
-        .round-row input:focus {
-            outline: none;
-            border-color: #4a90e2;
-            background-color: #1c2921;
-        }
-
-        .footer-totals {
-            position: sticky;
-            bottom: 0;
-            background-color: #1e3023;
-            z-index: 50;
-            display: grid;
-            grid-template-columns: 35px repeat(5, 1fr);
-            gap: 5px;
-            padding: 10px 15px;
-            border-top: 2px solid #2d4133;
-            box-shadow: 0 -2px 10px rgba(0,0,0,0.5);
-        }
-
-        .total-badge {
-            text-align: center;
-            font-size: 0.75rem;
-            color: #a3c9ae;
-            align-self: center;
-        }
-
-        .total-val {
-            text-align: center;
-            font-weight: bold;
-            font-size: 1.1rem;
-            color: #fff;
-            padding: 6px;
-            background: rgba(0,0,0,0.2);
-            border-radius: 6px;
-        }
-
-        .backup-section {
-            margin: 20px 15px;
-            background-color: #17241b;
-            padding: 15px;
-            border-radius: 8px;
-            border: 1px solid #283a2d;
-        }
-
-        .backup-section h3 {
-            margin-bottom: 10px;
-            font-size: 1rem;
-            color: #a3c9ae;
-        }
-
-        .textarea-backup {
-            width: 100%;
-            height: 60px;
-            background: #0f1612;
-            border: 1px solid #2f4335;
-            color: #fff;
-            padding: 10px;
-            border-radius: 6px;
-            margin-bottom: 10px;
-            resize: none;
-            font-family: monospace;
-            font-size: 0.8rem;
-        }
-
-        .backup-btns {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 1000;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0,0,0,0.7);
-            justify-content: center;
-            align-items: center;
-        }
-
-        .modal-content {
-            background-color: #1a2a20;
-            padding: 20px;
-            border-radius: 8px;
-            max-width: 300px;
-            width: 90%;
-            text-align: center;
-            border: 1px solid #324738;
-        }
-
-        .modal-btns {
-            display: flex;
-            justify-content: space-around;
-            margin-top: 20px;
-        }
-
-        #save-status {
-            text-align: center;
-            font-size: 0.85rem;
-            color: #a3c9ae;
-            margin-top: 5px;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mexican Train 2027</title>
+<meta name="claude:search" content="Punktezettel für das Domino-Spiel Mexican Train. Man trägt pro Monat die Punkte jeder Runde ein und sieht Summen, Monatssieger und Gesamtwertung. Dazu Datum, Notiz, Rückgängig, Statistik und eine Planung für den nächsten Abend. Große Felder in Spielerfarben, fürs Handy gemacht.">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:dark;--bg:#08120d;--card:#121e17;--ink:#fff;--mute:#9fb0a6;--line:#26362c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:12px}
+h1{font-size:1.5rem;margin:4px 0 12px}
+button,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.bar{display:flex;gap:8px;margin-bottom:10px}.bar>*{flex:1}
+.g{display:grid;grid-template-columns:2.2em repeat(5,minmax(0,1fr));gap:5px;margin-bottom:6px}
+.n{display:grid;place-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px}.foot .n{border:0;background:none}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}header h1{margin:0;font-size:1.3rem}
+#keep{background:#16a34a;border-color:#22c55e;font-weight:700}#del{flex:0 0 3em;background:#2a1414;border-color:#5b2323}button:disabled{opacity:.45}
+.head,.foot{position:sticky;background:var(--bg);padding:6px 0;z-index:2}
+.head{top:env(safe-area-inset-top,0)}.foot{bottom:0;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+.p{background:var(--c);color:#fff;border-radius:8px;text-align:center;padding:6px 0;font-size:.78rem;font-weight:700;overflow:hidden}
+.p b{display:block;font-size:1.3rem}
+.r{margin:10px 0 0;font-size:.85rem;color:var(--mute)}
+input{width:100%;min-width:0;text-align:center;font:600 1.2rem system-ui,sans-serif;padding:10px 0;color:var(--ink);background:color-mix(in srgb,var(--c) 18%,var(--card));border:2px solid var(--c);border-radius:10px}
+.row{display:flex;align-items:center;gap:12px;background:var(--card);border-left:10px solid var(--c);border-radius:8px;padding:10px 12px;margin-bottom:8px}
+.row strong{font-size:1.5rem;width:1.4em}.row div{flex:1}.row small{display:block;color:var(--mute)}
+textarea{width:100%;height:70px;margin:8px 0;font-size:.8rem}
+[hidden]{display:none!important}
+.t{text-align:left;font:inherit;padding:10px;border:1px solid var(--line);margin-bottom:6px}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:10px}summary{font-weight:700}details .t{margin:6px 0 0}
+#cup{text-align:center;font-size:1.4rem;font-weight:700;margin:8px 0 14px}#cup span{display:block;font-size:3.5rem}
+@media print{
+#next,#undo,#del,#keep{display:none}.t{padding:2px 6px;margin:3px 0}
+@page{size:A4 portrait;margin:8mm}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+:root,body{padding:0;background:#fff;color-scheme:light;--bg:#fff;--card:#fff;--ink:#000;--mute:#444;--line:#999}
+main{padding:0}
+h1{font-size:1.2rem;margin:0 0 6px}
+#t1,#t2,#add,#total h2,#save,#load,#box,#msg{display:none}
+.bar{margin-bottom:4px}
+select{padding:2px 6px;appearance:none}
+.head,.foot{position:static;padding:3px 0}
+.r{margin:4px 0 0;font-size:.75rem;line-height:1.2}
+input{padding:4px 0;font-size:1rem}
+#rounds,.g{break-inside:avoid}
+}
+</style>
 </head>
 <body>
-
-<header>
-    <h1>Mexican Train 2027</h1>
-</header>
-
-<div class="controls-top">
-    <select id="monthSelect" onchange="loadData()">
-        <option value="Januar">Januar</option>
-        <option value="Februar">Februar</option>
-        <option value="März">März</option>
-        <option value="April">April</option>
-        <option value="Mai">Mai</option>
-        <option value="Juni">Juni</option>
-        <option value="Juli">Juli</option>
-        <option value="August">August</option>
-        <option value="September">September</option>
-        <option value="Oktober">Oktober</option>
-        <option value="November">November</option>
-        <option value="Dezember">Dezember</option>
-    </select>
-    
-    <select id="gameSelect" onchange="loadData()">
-        <!-- Games dynamically populated -->
-    </select>
-    
-    <button class="btn-new" onclick="newGame()">+ Neues Spiel</button>
-</div>
-
-<div class="sub-controls">
-    <input type="date" id="gameDate" class="date-input" onchange="saveDataToStorage()">
-    
-    <div style="display: flex; gap: 8px;">
-        <button onclick="undo()">Rückgängig</button>
-        <button class="btn-danger" onclick="confirmDelete()">Löschen</button>
-        <button class="btn-save" onclick="saveData(true)">💾 Speichern</button>
-    </div>
-</div>
-<div id="save-status"></div>
-
-<div class="next-eve">
-    <div class="next-eve-title">Was essen wir? (Wunsch des Siegers)</div>
-    <input type="text" id="foodWish" placeholder="z. B. Pizza oder Nudelsalat..." oninput="saveDataToStorage()">
-</div>
-
-<div class="players-header" id="playersHeader">
-    <div style="align-self: center;"></div>
-    <!-- Dynamically generated player headers -->
-</div>
-
-<div class="rounds-container" id="roundsContainer">
-    <!-- Dynamically generated rounds -->
-</div>
-
-<div class="footer-totals" id="footerTotals">
-    <div class="total-badge">Summe</div>
-    <!-- Dynamically generated totals -->
-</div>
-
-<div class="backup-section">
-    <h3>Sicherung (Backup)</h3>
-    <textarea id="backupText" class="textarea-backup" readonly></textarea>
-    <div class="backup-btns">
-        <button onclick="copyBackup()">Sicherung kopieren</button>
-        <button onclick="importBackup()">Einfügen & laden</button>
-        <button onclick="shareView()">Ansicht-Link (Nur Lesen)</button>
-    </div>
-</div>
-
-<div id="deleteModal" class="modal">
-    <div class="modal-content">
-        <p>Möchtest du dieses Spiel wirklich löschen?</p>
-        <div class="modal-btns">
-            <button class="btn-danger" onclick="deleteGameConfirmed()">Ja, löschen</button>
-            <button onclick="closeModal()">Abbrechen</button>
-        </div>
-    </div>
-</div>
-
+<main>
+<header><h1>🚂 Mexican Train 2027</h1><button id="keep">💾 Speichern</button></header>
+<details id="next"><summary>Nächster Abend</summary>
+<input class="t" data-n="nf" placeholder="Was gibt es? (sagt der Sieger)" aria-label="Essen">
+<input class="t" data-n="nw" placeholder="Wo wird gespielt?" aria-label="Ort">
+<input class="t" data-n="nd" placeholder="Wann?" aria-label="Termin">
+</details>
+<div class="bar"><button id="t1" aria-pressed="true">Runden</button><button id="t2" aria-pressed="false">Gesamtwertung</button></div>
+<section id="play">
+<div class="bar"><select id="month" aria-label="Monat"></select><select id="game" aria-label="Spiel"></select><button id="add">+ Neues Spiel</button></div>
+<div class="bar"><input class="t" type="date" id="date" aria-label="Datum des Spiels"><button id="undo">↶ Rückgängig</button><button id="del" aria-label="Spiel löschen">🗑️</button></div>
+<div class="g head" id="head"></div>
+<div id="rounds"></div>
+<input class="t" id="note" placeholder="Notiz zum Spiel" aria-label="Notiz" style="margin-top:10px">
+<div class="g foot" id="foot"></div>
+</section>
+<section id="total" hidden>
+<div id="cup"></div>
+<div id="rank"></div>
+<p id="stats"></p>
+<p class="r">Wenigste Punkte im Schnitt pro Spiel gewinnt.</p>
+<h2>Sicherung</h2>
+<div class="bar"><button id="save">Sicherung kopieren</button><button id="load">Einfügen & laden</button></div>
+<textarea id="box" aria-label="Sicherungstext" placeholder="Zum Wiederherstellen den gesicherten Text hier einfügen"></textarea>
+<div id="msg" role="status"></div>
+</section>
+</main>
 <script>
-    const PLAYERS = {
-        Gudrun: 'player-Gudrun',
-        Jasmin: 'player-Jasmin',
-        Kevin: 'player-Kevin',
-        Corinna: 'player-Corinna',
-        Uwe: 'player-Uwe'
-    };
-
-    const ROUNDS = [12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0];
-    let appData = {};
-    let history = [];
-
-    const STORAGE_KEY = 'mexican_train_2027_data';
-
-    function init() {
-        const urlParams = new URLSearchParams(window.location.search);
-        isViewOnly = urlParams.get('view') === '1';
-
-        loadInitialData();
-
-        if (isViewOnly) {
-            activateViewOnlyMode(urlParams.get('data'));
-        } else {
-            renderHeaders();
-            renderRounds();
-            loadMonths();
-            updateTotals();
-            updateBackup();
-        }
-    }
-
-    function loadInitialData() {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-            try {
-                appData = JSON.parse(saved);
-            } catch (e) {
-                console.error("Fehler beim Laden", e);
-                initDefaultData();
-            }
-        } else {
-            initDefaultData();
-        }
-
-        const today = new Date().toISOString().split('T')[0];
-        document.getElementById('gameDate').value = today;
-    }
-
-    function initDefaultData() {
-        appData = {};
-        const months = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
-        months.forEach(m => {
-            appData[m] = {
-                'Spiel 1': {
-                    date: document.getElementById('gameDate')?.value || new Date().toISOString().split('T')[0],
-                    food: '',
-                    scores: {}
-                }
-            };
-            ROUNDS.forEach(r => {
-                appData[m]['Spiel 1'].scores[r] = {};
-                Object.keys(PLAYERS).forEach(p => appData[m]['Spiel 1'].scores[r][p] = '');
-            });
-        });
-        saveDataToStorage();
-    }
-
-    function renderHeaders() {
-        const header = document.getElementById('playersHeader');
-        header.innerHTML = '<div style="align-self: center;"></div>';
-        
-        Object.keys(PLAYERS).forEach(player => {
-            const div = document.createElement('div');
-            div.className = `player-header ${PLAYERS[player]}`;
-            div.innerText = player;
-            header.appendChild(div);
-        });
-    }
-
-    function renderRounds() {
-        const container = document.getElementById('roundsContainer');
-        container.innerHTML = '';
-
-        ROUNDS.forEach(round => {
-            const row = document.createElement('div');
-            row.className = 'round-row';
-
-            const badge = document.createElement('div');
-            badge.className = 'badge-round';
-            badge.innerText = round;
-            row.appendChild(badge);
-
-            Object.keys(PLAYERS).forEach(player => {
-                const input = document.createElement('input');
-                input.type = 'number';
-                input.min = '0';
-                input.dataset.round = round;
-                input.dataset.player = player;
-                input.oninput = (e) => handleInput(e, round, player);
-                input.onfocus = () => saveUndoState();
-                row.appendChild(input);
-            });
-
-            container.appendChild(row);
-        });
-    }
-
-    function handleInput(e, round, player) {
-        saveUndoState();
-        appData[getCurrentMonth()][getCurrentGame()].scores[round][player] = e.target.value;
-        saveDataToStorage();
-        updateTotals();
-    }
-
-    function saveUndoState() {
-        history.push(JSON.parse(JSON.stringify(appData)));
-        if (history.length > 20) history.shift();
-    }
-
-    function undo() {
-        if (history.length === 0) return;
-        appData = history.pop();
-        saveDataToStorage();
-        loadData();
-    }
-
-    function updateTotals() {
-        const totals = {};
-        Object.keys(PLAYERS).forEach(p => totals[p] = 0);
-
-        const currentMonth = getCurrentMonth();
-        const currentGame = getCurrentGame();
-        
-        if (appData[currentMonth] && appData[currentMonth][currentGame]) {
-            ROUNDS.forEach(r => {
-                Object.keys(PLAYERS).forEach(p => {
-                    const val = parseInt(appData[currentMonth][currentGame].scores[r][p]);
-                    if (!isNaN(val)) totals[p] += val;
-                });
-            });
-        }
-
-        const footer = document.getElementById('footerTotals');
-        footer.innerHTML = '<div class="total-badge">Summe</div>';
-
-        Object.keys(PLAYERS).forEach(p => {
-            const div = document.createElement('div');
-            div.className = 'total-val';
-            div.innerText = totals[p];
-            footer.appendChild(div);
-        });
-    }
-
-    function loadMonths() {
-        buildGameSelect();
-        applyDataToUI();
-    }
-
-    function buildGameSelect() {
-        const select = document.getElementById('gameSelect');
-        select.innerHTML = '';
-        const currentMonth = getCurrentMonth();
-
-        if (appData[currentMonth]) {
-            Object.keys(appData[currentMonth]).forEach(game => {
-                const opt = document.createElement('option');
-                opt.value = game;
-                opt.innerText = game;
-                select.appendChild(opt);
-            });
-        }
-    }
-
-    function loadData() {
-        buildGameSelect();
-        applyDataToUI();
-        updateTotals();
-        updateBackup();
-    }
-
-    function applyDataToUI() {
-        const currentMonth = getCurrentMonth();
-        const currentGame = getCurrentGame();
-
-        if (!appData[currentMonth] || !appData[currentMonth][currentGame]) return;
-
-        const gData = appData[currentMonth][currentGame];
-        document.getElementById('gameDate').value = gData.date || '';
-        document.getElementById('foodWish').value = gData.food || '';
-
-        document.querySelectorAll('.rounds-container input').forEach(input => {
-            const r = input.dataset.round;
-            const p = input.dataset.player;
-            input.value = gData.scores[r] ? gData.scores[r][p] : '';
-        });
-    }
-
-    function getCurrentMonth() {
-        return document.getElementById('monthSelect').value;
-    }
-
-    function getCurrentGame() {
-        return document.getElementById('gameSelect').value;
-    }
-
-    function saveDataToStorage() {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-        updateBackup();
-    }
-
-    function saveData(showAlert = false) {
-        saveDataToStorage();
-        if (showAlert) {
-            const status = document.getElementById('save-status');
-            const now = new Date().toLocaleTimeString();
-            status.innerText = `Gespeichert! (${now})`;
-            setTimeout(() => status.innerText = '', 3000);
-        }
-    }
-
-    function newGame() {
-        const month = getCurrentMonth();
-        if (!appData[month]) appData[month] = {};
-
-        const gamesCount = Object.keys(appData[month]).length + 1;
-        const newGameName = `Spiel ${gamesCount}`;
-
-        appData[month][newGameName] = {
-            date: new Date().toISOString().split('T')[0],
-            food: '',
-            scores: {}
-        };
-        ROUNDS.forEach(r => {
-            appData[month][newGameName].scores[r] = {};
-            Object.keys(PLAYERS).forEach(p => appData[month][newGameName].scores[r][p] = '');
-        });
-
-        saveDataToStorage();
-        loadMonths();
-        document.getElementById('gameSelect').value = newGameName;
-        applyDataToUI();
-        updateTotals();
-    }
-
-    function confirmDelete() {
-        document.getElementById('deleteModal').style.display = 'flex';
-    }
-
-    function closeModal() {
-        document.getElementById('deleteModal').style.display = 'none';
-    }
-
-    function deleteGameConfirmed() {
-        const month = getCurrentMonth();
-        const game = getCurrentGame();
-
-        delete appData[month][game];
-        if (Object.keys(appData[month]).length === 0) {
-            delete appData[month];
-        }
-
-        closeModal();
-        initDefaultData();
-        loadMonths();
-        applyDataToUI();
-        updateTotals();
-    }
-
-    function updateBackup() {
-        document.getElementById('backupText').value = JSON.stringify(appData);
-    }
-
-    function copyBackup() {
-        const copyText = document.getElementById('backupText');
-        copyText.select();
-        document.execCommand('copy');
-        alert("Sicherung kopiert!");
-    }
-
-    function importBackup() {
-        const text = document.getElementById('backupText').value;
-        try {
-            const parsed = JSON.parse(text);
-            appData = parsed;
-            saveDataToStorage();
-            loadMonths();
-            updateTotals();
-            alert("Daten erfolgreich geladen!");
-        } catch (e) {
-            alert("Ungültiges Format!");
-        }
-    }
-
-    function shareView() {
-        const currentData = encodeURIComponent(JSON.stringify(appData));
-        const url = `${window.location.protocol}//${window.location.host}${window.location.pathname}?view=1&data=${currentData}`;
-        
-        if (navigator.clipboard) {
-            navigator.clipboard.writeText(url).then(() => {
-                alert("Ansicht-Link wurde kopiert!");
-            });
-        } else {
-            alert("Link: \n" + url);
-        }
-    }
-
-    function activateViewOnlyMode(encodedData) {
-        if (encodedData) {
-            try {
-                appData = JSON.parse(decodeURIComponent(encodedData));
-            } catch (e) {}
-        }
-        
-        renderHeaders();
-        renderRounds();
-        loadMonths();
-        updateTotals();
-
-        // Lock everything
-        document.querySelectorAll('input, select, button').forEach(el => {
-            if (el.classList.contains('date-input')) return;
-            el.disabled = true;
-        });
-
-        const header = document.querySelector('header h1');
-        header.innerHTML += ' <span style="font-size:0.8rem; background:#b71c1c; padding:2px 6px; border-radius:4px;">NUR LESEN</span>';
-        
-        document.querySelector('.backup-section').style.display = 'none';
-    }
-
-    window.onload = init;
+const P=[["Gudrun","#ef4444"],["Jasmin","#3b82f6"],["Kevin","#22c55e"],["Corinna","#a855f7"],["Uwe","#f97316"]];
+const M="Januar Februar März April Mai Juni Juli August September Oktober November Dezember".split(" ");
+const KEY="mexicantrain2027",$=id=>document.getElementById(id);
+let data={},armed=false;
+try{data=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}};
+const val=(m,r,p)=>{const v=data[m+"-"+r+"-"+p];return v===undefined||v===""?null:+v};
+function sum(m,p){let s=null;for(let r=0;r<13;r++){const v=val(m,r,p);if(v!==null)s=(s||0)+v}return s}
+const card=(p,t)=>`<div class="p" style="--c:${P[p][1]}">${P[p][0]}${t===undefined?"":`<b>${t}</b>`}</div>`;
+const cur=()=>+$("month").value+12*+$("game").value;
+function games(){const m=+$("month").value;let n=Math.max(1,+data["g"+m]||1);for(const k in data){const i=parseInt(k,10);if(data[k]!==""&&i%12===m)n=Math.max(n,Math.floor(i/12)+1)}return n}
+function fill(g){$("game").innerHTML=Array.from({length:games()},(_,i)=>`<option value="${i}">Spiel ${i+1}</option>`).join("");$("game").value=g;draw()}
+const foot=()=>{$("foot").innerHTML='<b class="n">Σ</b>'+P.map((_,p)=>card(p,sum(cur(),p)??"–")).join("");$("undo").disabled=!hist.some(h=>h[0])};
+function draw(){
+const m=cur();
+$("rounds").innerHTML=Array.from({length:13},(_,r)=>`<div class="g"><b class="n">${12-r}</b>${P.map((x,p)=>`<input placeholder="–" style="--c:${x[1]}" inputmode="numeric" maxlength="3" data-k="${m}-${r}-${p}" value="${val(m,r,p)??""}" aria-label="${x[0]}, Doppel ${12-r}">`).join("")}</div>`).join("");
+$("date").value=data["t"+m+"d"]||"";$("note").value=data["t"+m+"n"]||"";
+foot()}
+function extras(s){
+const lead=s.filter(o=>o.n&&o.avg===s[0].avg).map(o=>P[o.p][0]);
+$("cup").innerHTML=lead.length?`<span>🏆</span>${lead.join(" und ")} ${lead.length>1?"führen":"führt"}`:"Noch kein Spiel eingetragen";
+const w=Math.max(...s.map(o=>o.w));let best=null,who=[];
+for(let i=0;i<600;i++)P.forEach((x,p)=>{for(let r=0;r<13;r++)if(val(i,r,p)===null)return;const v=sum(i,p);if(best===null||v<best){best=v;who=[x[0]]}else if(v===best&&!who.includes(x[0]))who.push(x[0])});
+$("stats").innerHTML=(w?`Meiste Siege: ${s.filter(o=>o.w===w).map(o=>P[o.p][0]).join(", ")} (${w})<br>`:"")+(best===null?"Bestes Einzelspiel: erst, wenn von Doppel 12 bis Doppel 0 alles eingetragen ist":`Bestes Einzelspiel: ${who.join(", ")} mit ${best} Punkten`)}
+function ranking(){
+const s=P.map((x,p)=>({p,sum:0,n:0,w:0}));
+[...new Set(Object.keys(data).map(k=>parseInt(k,10)).filter(i=>i>=0))].forEach(m=>{const t=P.map((x,p)=>sum(m,p)),have=t.filter(v=>v!==null);if(!have.length)return;const min=Math.min(...have);
+t.forEach((v,p)=>{if(v===null)return;s[p].sum+=v;s[p].n++;if(v===min)s[p].w++})});
+s.forEach(o=>o.avg=o.n?o.sum/o.n:Infinity);s.sort((a,b)=>a.avg-b.avg||0);
+extras(s);
+$("rank").innerHTML=s.map(o=>`<div class="row" style="--c:${P[o.p][1]}"><strong>${o.n?1+s.filter(q=>q.avg<o.avg).length+".":"–"}</strong><div><b>${P[o.p][0]}</b><small>${o.sum} Punkte, ${o.n} Spiele, ${o.w} Siege</small></div><b>${o.n?o.avg.toFixed(1).replace(".",","):""}</b></div>`).join("")}
+function tab(t){$("play").hidden=t;$("total").hidden=!t;$("t1").setAttribute("aria-pressed",!t);$("t2").setAttribute("aria-pressed",t);if(t)ranking()}
+$("t1").onclick=()=>tab(false);$("t2").onclick=()=>tab(true);
+$("head").innerHTML="<span></span>"+P.map((_,p)=>card(p)).join("");
+$("month").innerHTML=M.map((n,i)=>`<option value="${i}">${n} 2027</option>`).join("");
+const now=new Date();$("month").value=now.getFullYear()===2027?now.getMonth():0;
+$("month").onchange=()=>fill(0);$("game").onchange=draw;
+$("add").onclick=()=>{const n=games();data["g"+$("month").value]=String(n+1);store();fill(n)};
+$("rounds").oninput=e=>{e.target.value=e.target.value.replace(/\D/g,"");const k=e.target.dataset.k;if(!hist.length||hist[hist.length-1][0]!==k)hist.push([k,data[k]||""]);data[k]=e.target.value;store();foot()};
+const hist=[];
+$("rounds").addEventListener("focusout",()=>hist.push([null]));
+$("undo").onclick=()=>{let h;while((h=hist.pop())&&h[0]===null);if(!h)return;data[h[0]]=h[1];store();const i=parseInt(h[0],10);$("month").value=i%12;fill(Math.floor(i/12))};
+$("date").oninput=e=>{data["t"+cur()+"d"]=e.target.value;store()};
+$("note").oninput=e=>{data["t"+cur()+"n"]=e.target.value;store()};
+const next=()=>document.querySelectorAll("[data-n]").forEach(i=>i.value=data[i.dataset.n]||"");
+$("next").oninput=e=>{data[e.target.dataset.n]=e.target.value;store()};
+next();$("next").open=!!(data.nf||data.nw||data.nd);
+$("keep").onclick=()=>{let t="✓ Gespeichert";try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){t="Ging nicht"}$("keep").textContent=t;setTimeout(()=>$("keep").textContent="💾 Speichern",2000)};
+let sure=null;
+$("del").onclick=()=>{const id=cur(),b=$("del");if(sure!==id){sure=id;b.textContent="Weg?";setTimeout(()=>{sure=null;b.textContent="🗑️"},3000);return}
+const m=+$("month").value,g=+$("game").value,n=games();for(let r=0;r<13;r++)for(let p=0;p<5;p++)delete data[id+"-"+r+"-"+p];delete data["t"+id+"d"];delete data["t"+id+"n"];const last=g>0&&g===n-1;if(last)data["g"+m]=String(g);sure=null;b.textContent="🗑️";hist.length=0;store();fill(last?g-1:g)};
+$("save").onclick=async()=>{$("box").value=JSON.stringify(data);$("box").select();
+try{await navigator.clipboard.writeText($("box").value);$("msg").textContent="Kopiert. Schick dir den Text z. B. per WhatsApp."}catch(e){$("msg").textContent="Den markierten Text bitte selbst kopieren."}};
+$("load").onclick=()=>{let d;try{d=JSON.parse($("box").value)}catch(e){}
+if(!d||typeof d!=="object"){$("msg").textContent="Bitte zuerst den gesicherten Text ins Feld einfügen.";return}
+if(!armed){armed=true;$("msg").textContent="Das ersetzt alle Punkte. Zum Bestätigen noch einmal tippen.";return}
+armed=false;data={};for(const k in d)if(/^(\d+-\d+-\d|g\d+)$/.test(k))data[k]=String(d[k]).replace(/\D/g,"");else if(/^(t\d+[dn]|n[wfd])$/.test(k))data[k]=String(d[k]);store();fill(0);ranking();next();$("msg").textContent="Sicherung geladen."};
+fill(0);
 </script>
-
 </body>
 </html>
-
