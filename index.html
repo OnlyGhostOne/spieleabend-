@@ -31,7 +31,13 @@ textarea{width:100%;height:70px;margin:8px 0;font-size:.8rem}
 .t{text-align:left;font:inherit;padding:10px;border:1px solid var(--line);margin-bottom:6px}
 details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:10px}summary{font-weight:700}details .t{margin:6px 0 0}
 #cup{text-align:center;font-size:1.4rem;font-weight:700;margin:8px 0 14px}#cup span{display:block;font-size:3.5rem}
+
 @media print{
+html,body{height:auto}main{zoom:.92;max-width:none}
+#net,#close,#open,#info{display:none}
+.g{margin-bottom:3px!important}.head,.foot{padding:2px 0!important}
+#rounds input{height:28px;padding:0!important;border-width:1px!important}
+.p{padding:2px 0}
 #next,#undo,#del,#keep{display:none}.t{padding:2px 6px;margin:3px 0}
 @page{size:A4 portrait;margin:8mm}
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -49,13 +55,17 @@ input{padding:4px 0;font-size:1rem}
 </style>
 </head>
 <body>
-<main>
+<form id="lock" style="max-width:320px;margin:15vh auto;padding:16px;text-align:center" hidden>
+<h1>🚂 Spieleabend</h1>
+<input class="t" id="pin" type="password" inputmode="numeric" placeholder="Passwort" aria-label="Passwort" style="--c:#22c55e;width:100%">
+<button style="width:100%">Öffnen</button>
+<p id="wrong" role="status"></p>
+</form>
+<main hidden>
 <header><h1>🚂 Mexican Train 2027</h1><button id="keep">💾 Speichern</button></header>
 <p id="net" class="r" role="status">Verbinde …</p>
 <details id="next"><summary>Nächster Abend</summary>
 <input class="t" data-n="nf" placeholder="Was gibt es? (sagt der Sieger)" aria-label="Essen">
-<input class="t" data-n="nw" placeholder="Wo wird gespielt?" aria-label="Ort">
-<input class="t" data-n="nd" placeholder="Wann?" aria-label="Termin">
 </details>
 <div class="bar"><button id="t1" aria-pressed="true">Runden</button><button id="t2" aria-pressed="false">Gesamtwertung</button></div>
 <section id="play">
@@ -64,6 +74,9 @@ input{padding:4px 0;font-size:1rem}
 <div class="g head" id="head"></div>
 <div id="rounds"></div>
 <input class="t" id="note" placeholder="Notiz zum Spiel" aria-label="Notiz" style="margin-top:10px">
+<button id="close" style="width:100%">🔒 Spiel abschließen</button>
+<div id="open" hidden><input class="t" id="code" type="password" inputmode="numeric" placeholder="Passwort zum Entsperren" aria-label="Passwort zum Entsperren"><button id="unlock" style="width:100%">🔓 Entsperren</button></div>
+<p id="info" class="r" role="status"></p>
 <div class="g foot" id="foot"></div>
 </section>
 <section id="total" hidden>
@@ -86,11 +99,18 @@ try{data=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}window.sync?.()};
 const val=(m,r,p)=>{const v=data[m+"-"+r+"-"+p];return v===undefined||v===""?null:+v};
 function sum(m,p){let s=null;for(let r=0;r<13;r++){const v=val(m,r,p);if(v!==null)s=(s||0)+v}return s}
+const locked=()=>data["t"+cur()+"l"]==="1";
+function crown(p){const id=cur(),in_=P.map((_,q)=>q).filter(q=>sum(id,q)!==null);
+for(const q of in_)for(let r=0;r<13;r++)if(val(id,r,q)===null)return false;
+return in_.length>1&&sum(id,p)===Math.min(...in_.map(q=>sum(id,q)))}
+function lockui(){const l=locked();document.querySelectorAll("#rounds input").forEach(i=>i.readOnly=l);
+$("date").disabled=$("note").disabled=$("del").disabled=l;$("close").hidden=l;$("open").hidden=!l;
+if(l)$("undo").disabled=true}
 const card=(p,t)=>`<div class="p" style="--c:${P[p][1]}">${P[p][0]}${t===undefined?"":`<b>${t}</b>`}</div>`;
 const cur=()=>+$("month").value+12*+$("game").value;
 function games(){const m=+$("month").value;let n=Math.max(1,+data["g"+m]||1);for(const k in data){const i=parseInt(k,10);if(data[k]!==""&&i%12===m)n=Math.max(n,Math.floor(i/12)+1)}return n}
 function fill(g){$("game").innerHTML=Array.from({length:games()},(_,i)=>`<option value="${i}">Spiel ${i+1}</option>`).join("");$("game").value=g;draw()}
-const foot=()=>{$("foot").innerHTML='<b class="n">Σ</b>'+P.map((_,p)=>card(p,sum(cur(),p)??"–")).join("");$("undo").disabled=!hist.some(h=>h[0])};
+const foot=()=>{$("foot").innerHTML='<b class="n">Σ</b>'+P.map((_,p)=>card(p,(crown(p)?"👑 ":"")+(sum(cur(),p)??"–"))).join("");$("undo").disabled=!hist.some(h=>h[0]);lockui()};
 function draw(){
 const m=cur();
 $("rounds").innerHTML=Array.from({length:13},(_,r)=>`<div class="g"><b class="n">${12-r}</b>${P.map((x,p)=>`<input placeholder="–" style="--c:${x[1]}" inputmode="numeric" maxlength="3" data-k="${m}-${r}-${p}" value="${val(m,r,p)??""}" aria-label="${x[0]}, Doppel ${12-r}">`).join("")}</div>`).join("");
@@ -116,7 +136,7 @@ $("month").innerHTML=M.map((n,i)=>`<option value="${i}">${n} 2027</option>`).joi
 const now=new Date();$("month").value=now.getFullYear()===2027?now.getMonth():0;
 $("month").onchange=()=>fill(0);$("game").onchange=draw;
 $("add").onclick=()=>{const n=games();data["g"+$("month").value]=String(n+1);store();fill(n)};
-$("rounds").oninput=e=>{e.target.value=e.target.value.replace(/\D/g,"");const k=e.target.dataset.k;if(!hist.length||hist[hist.length-1][0]!==k)hist.push([k,data[k]||""]);data[k]=e.target.value;store();foot()};
+$("rounds").oninput=e=>{e.target.value=e.target.value.replace(/\D/g,"");if(locked())return;const k=e.target.dataset.k;if(!hist.length||hist[hist.length-1][0]!==k)hist.push([k,data[k]||""]);data[k]=e.target.value;store();foot()};
 const hist=[];
 $("rounds").addEventListener("focusout",()=>hist.push([null]));
 $("undo").onclick=()=>{let h;while((h=hist.pop())&&h[0]===null);if(!h)return;data[h[0]]=h[1];store();const i=parseInt(h[0],10);$("month").value=i%12;fill(Math.floor(i/12))};
@@ -125,6 +145,13 @@ $("note").oninput=e=>{data["t"+cur()+"n"]=e.target.value;store()};
 const next=()=>document.querySelectorAll("[data-n]").forEach(i=>i.value=data[i.dataset.n]||"");
 $("next").oninput=e=>{data[e.target.dataset.n]=e.target.value;store()};
 next();$("next").open=!!(data.nf||data.nw||data.nd);
+let ask=null;
+$("close").onclick=()=>{const id=cur();if(ask!==id){ask=id;$("close").textContent="Wirklich abschließen? Nochmal tippen";setTimeout(()=>{ask=null;$("close").textContent="🔒 Spiel abschließen"},3000);return}
+ask=null;$("close").textContent="🔒 Spiel abschließen";data["t"+id+"l"]="1";hist.length=0;store();foot()};
+$("unlock").onclick=async()=>{const id=cur(),b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode($("code").value.trim()));
+if([...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")!=="7552009ac2fc26541029a5b3e8270a5398ca9bca55afae9602d98c987f4366cf"){$("info").textContent="Passwort falsch.";return}
+delete data["t"+id+"l"];$("code").value="";$("info").textContent="";store();foot()};
+$("month").addEventListener("change",()=>$("info").textContent="");
 $("keep").onclick=()=>{let t="✓ Gespeichert";try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){t="Ging nicht"}$("keep").textContent=t;setTimeout(()=>$("keep").textContent="💾 Speichern",2000)};
 let sure=null;
 $("del").onclick=()=>{const id=cur(),b=$("del");if(sure!==id){sure=id;b.textContent="Weg?";setTimeout(()=>{sure=null;b.textContent="🗑️"},3000);return}
@@ -133,15 +160,16 @@ $("save").onclick=async()=>{$("box").value=JSON.stringify(data);$("box").select(
 try{await navigator.clipboard.writeText($("box").value);$("msg").textContent="Kopiert. Schick dir den Text z. B. per WhatsApp."}catch(e){$("msg").textContent="Den markierten Text bitte selbst kopieren."}};
 $("load").onclick=()=>{let d;try{d=JSON.parse($("box").value)}catch(e){}
 if(!d||typeof d!=="object"){$("msg").textContent="Bitte zuerst den gesicherten Text ins Feld einfügen.";return}
+if(Object.keys(data).some(k=>/^t\d+l$/.test(k))){$("msg").textContent="Erst alle abgeschlossenen Spiele entsperren.";return}
 if(!armed){armed=true;$("msg").textContent="Das ersetzt alle Punkte. Zum Bestätigen noch einmal tippen.";return}
-armed=false;data={};for(const k in d)if(/^(\d+-\d+-\d|g\d+)$/.test(k))data[k]=String(d[k]).replace(/\D/g,"");else if(/^(t\d+[dn]|n[wfd])$/.test(k))data[k]=String(d[k]);store();fill(0);ranking();next();$("msg").textContent="Sicherung geladen."};
+armed=false;data={};for(const k in d)if(/^(\d+-\d+-\d|g\d+)$/.test(k))data[k]=String(d[k]).replace(/\D/g,"");else if(/^(t\d+[dnl]|n[wfd])$/.test(k))data[k]=String(d[k]);store();fill(0);ranking();next();$("msg").textContent="Sicherung geladen."};
 fill(0);
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import { getFirestore, doc, onSnapshot, setDoc, deleteField } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 const app=initializeApp({apiKey:"AIzaSyBEt-BsQeidw-LMZpTyGnHTvvJ3G3yY88w",authDomain:"spieleabend-4133e.firebaseapp.com",projectId:"spieleabend-4133e",storageBucket:"spieleabend-4133e.firebasestorage.app",messagingSenderId:"851512433951",appId:"1:851512433951:web:3f30769c3e52506bdf242a"});
-const ref=doc(getFirestore(app),"mexicantrain","2027"),net=document.getElementById("net");
+const db=getFirestore(app);let ref,stop;const net=document.getElementById("net");
 const start={...data};let remote={},ready=false;
 const fail=()=>net.textContent="⚠️ Nicht online gespeichert. Bitte Firestore-Regeln prüfen.";
 function push(){if(!ready)return;const c={};
@@ -154,7 +182,9 @@ const id=cur();document.querySelectorAll("#rounds input").forEach(i=>{const k=id
 for(const [el,k] of [[$("date"),"t"+id+"d"],[$("note"),"t"+id+"n"]])if(el!==a)el.value=data[k]||"";
 document.querySelectorAll("[data-n]").forEach(i=>{if(i!==a)i.value=data[i.dataset.n]||""});
 foot();if(!$("total").hidden)ranking()}
-onSnapshot(ref,{includeMetadataChanges:true},snap=>{
+function show(open){document.querySelector("main").hidden=!open;$("lock").hidden=open}
+function connect(pin){stop?.();ready=false;ref=doc(db,"mexicantrain",pin);
+stop=onSnapshot(ref,{includeMetadataChanges:true},snap=>{
 if(!snap.exists()&&snap.metadata.fromCache)return;
 remote=snap.data()||{};
 let mine={};
@@ -162,8 +192,14 @@ if(!ready){if(snap.exists()){for(const k in data)if(data[k]!==start[k])mine[k]=d
 else if(snap.metadata.hasPendingWrites){net.textContent="☁️ Speichere …";}
 data={...remote,...mine};
 try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}
-window.sync=push;push();refresh();
-if(!snap.metadata.hasPendingWrites)net.textContent=snap.metadata.fromCache?"Offline, wird später übertragen":"☁️ Online gespeichert"},fail);
+window.sync=push;push();refresh();show(true);try{localStorage.setItem("mt_pin",pin)}catch(e){}
+if(!snap.metadata.hasPendingWrites)net.textContent=snap.metadata.fromCache?"Offline, wird später übertragen":"☁️ Online gespeichert"},err=>{
+if(err.code!=="permission-denied")return fail();
+ready=false;window.sync=null;try{localStorage.removeItem("mt_pin")}catch(e){}
+show(false);$("wrong").textContent="Passwort falsch."});}
+$("lock").onsubmit=e=>{e.preventDefault();const p=$("pin").value.trim();if(!/^\w+$/.test(p))return;$("wrong").textContent="Prüfe …";connect(p)};
+let saved=null;try{saved=localStorage.getItem("mt_pin")}catch(e){}
+show(!!saved);if(saved)connect(saved);
 </script>
 </body>
 </html>
