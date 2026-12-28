@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mexican Train 2027</title>
+<meta name="claude:search" content="Punktezettel für das Domino-Spiel Mexican Train. Man trägt pro Monat die Punkte jeder Runde ein und sieht Summen, Monatssieger und Gesamtwertung. Dazu Datum, Notiz, Rückgängig, Statistik und eine Planung für den nächsten Abend. Große Felder in Spielerfarben, fürs Handy gemacht.">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:dark;--bg:#08120d;--card:#121e17;--ink:#fff;--mute:#9fb0a6;--line:#26362c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:12px}
+h1{font-size:1.5rem;margin:4px 0 12px}
+button,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.bar{display:flex;gap:8px;margin-bottom:10px}.bar>*{flex:1}
+.g{display:grid;grid-template-columns:2.2em repeat(var(--n,5),minmax(0,1fr));gap:5px;margin-bottom:6px}
+.n{display:grid;place-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px}.foot .n{border:0;background:none}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}header h1{margin:0;font-size:1.3rem}
+#keep{background:#16a34a;border-color:#22c55e;font-weight:700}#del{flex:0 0 3em;background:#2a1414;border-color:#5b2323}button:disabled{opacity:.45}
+.head,.foot{position:sticky;background:var(--bg);padding:6px 0;z-index:2}
+.head{top:env(safe-area-inset-top,0)}.foot{bottom:0;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+.p{background:var(--c);color:#fff;border-radius:8px;text-align:center;padding:6px 0;font-size:.78rem;font-weight:700;overflow:hidden}
+.p b{display:block;font-size:1.3rem}
+.r{margin:10px 0 0;font-size:.85rem;color:var(--mute)}
+input{width:100%;min-width:0;text-align:center;font:600 1.2rem system-ui,sans-serif;padding:10px 0;color:var(--ink);background:color-mix(in srgb,var(--c) 18%,var(--card));border:2px solid var(--c);border-radius:10px}
+.row{display:flex;align-items:center;gap:12px;background:var(--card);border-left:10px solid var(--c);border-radius:8px;padding:10px 12px;margin-bottom:8px}
+.row strong{font-size:1.5rem;width:1.4em}.row div{flex:1}.row small{display:block;color:var(--mute)}
+textarea{width:100%;height:70px;margin:8px 0;font-size:.8rem}
+[hidden]{display:none!important}
+.t{text-align:left;font:inherit;padding:10px;border:1px solid var(--line);margin-bottom:6px}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:10px}summary{font-weight:700}details .t{margin:6px 0 0}
+#cup{text-align:center;font-size:1.4rem;font-weight:700;margin:8px 0 14px}#cup span{display:block;font-size:3.5rem}
+
+#tile{display:block;width:100%;padding:28px;font-size:3rem;background:#14532d}#tile b{display:block;font-size:1.4rem}
+#next{background:linear-gradient(135deg,#14532d,#3f2a0a);border-radius:14px;padding:12px;text-align:center;margin-bottom:10px}#next input{background:none;border:0;font-size:1.5rem;padding:4px 0}#chef{font-weight:700}
+.win{background:var(--c);border-radius:10px;text-align:center;font-weight:700;padding:8px;margin-bottom:4px}
+.me{border:2px solid var(--c);border-radius:10px;padding:10px;margin-bottom:10px}.row{cursor:pointer}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;z-index:5;background:var(--bg);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}nav button{flex:1}
+#app{padding-bottom:70px}.foot{bottom:calc(58px + env(safe-area-inset-bottom,0px))!important}
+.arc{display:block;width:100%;text-align:left;margin-bottom:8px}
+.big{font-size:3.5rem;line-height:1.1}.who{font-size:2.2rem;font-weight:800}.win{font-size:1.6rem}
+.bl{margin-bottom:8px}.bl i{display:block;height:16px;border-radius:6px}
+#rounds input.miss{background:#dc2626;border-color:#fff}
+#ask2{position:fixed;left:12px;right:12px;top:30%;z-index:20;background:var(--card);border:2px solid #22c55e;border-radius:16px;padding:20px;text-align:center;font-size:1.3rem;box-shadow:0 8px 40px #000}#ask2 button{display:block;width:100%;margin-top:10px}
+.rm{display:block;width:100%;margin:-4px 0 16px;background:#2a1414;border-color:#5b2323}
+#dlg{position:fixed;left:12px;right:12px;top:20%;z-index:20;background:var(--card);border:2px solid #ef4444;border-radius:16px;padding:20px;text-align:center}#dlg button{width:100%;margin-top:8px}
+@media print{
+#dlg,.rm{display:none!important}
+#ask2{display:none!important}
+.win{font-size:1.1rem!important;padding:3px!important}
+nav,#year{display:none!important}#app{padding:0}
+#back,#gadd,#gdel,#guests{display:none!important}
+html,body{height:auto}main{zoom:.92;max-width:none}
+#net,#close,#open,#info{display:none}
+.g{margin-bottom:3px!important}.head,.foot{padding:2px 0!important}
+#rounds input{height:28px;padding:0!important;border-width:1px!important}
+.p{padding:2px 0}
+#next,#undo,#del,#keep{display:none}.t{padding:2px 6px;margin:3px 0}
+@page{size:A4 portrait;margin:8mm}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+:root,body{padding:0;background:#fff;color-scheme:light;--bg:#fff;--card:#fff;--ink:#000;--mute:#444;--line:#999}
+main{padding:0}
+h1{font-size:1.2rem;margin:0 0 6px}
+#t1,#t2,#add,#total h2,#save,#load,#box,#msg{display:none}
+.bar{margin-bottom:4px}
+select{padding:2px 6px;appearance:none}
+.head,.foot{position:static;padding:3px 0}
+.r{margin:4px 0 0;font-size:.75rem;line-height:1.2}
+input{padding:4px 0;font-size:1rem}
+#rounds,.g{break-inside:avoid}
+}
+#gcard{background:linear-gradient(135deg,#14532d,#3f2a0a);border-radius:14px;padding:12px;text-align:center;margin-bottom:10px;font-weight:700}@media print{#gcard .big{display:none}#gcard .who{font-size:1.2rem}#grows input{height:28px;padding:0!important}}
+.foot{position:static!important}.gn{font-size:.8rem!important;padding:10px 0!important}.gn::placeholder{font-size:.75rem}
+@media print{.act{display:none!important}}
+input.zero,#rounds input.zero{background:#facc15!important;color:#000!important;border-color:#fff!important;font-weight:800}
+body.gz main,body.gz #lock{display:none!important}
+@media print{#gback,#padd,#pdel,#gnew,#gundo,.act{display:none!important}}
+</style>
+</head>
+<body>
+<form id="lock" style="max-width:320px;margin:15vh auto;padding:16px;text-align:center" hidden>
+<h1>🚂 Spieleabend</h1>
+<input class="t" id="pin" type="password" inputmode="numeric" placeholder="Passwort" aria-label="Passwort" style="--c:#22c55e;width:100%">
+<button style="width:100%">Öffnen</button>
+<p id="wrong" role="status"></p>
+<button type="button" id="lockback" style="width:100%">‹ Start</button>
+</form>
+<main>
+<div id="home"><h1>🎲 Spieleabend</h1><button id="tile">🚂<b>Mexican Train</b></button>
+<button class="gopen" id="gtile" style="display:block;width:100%;margin-top:12px;padding:28px;font-size:3rem;background:#1e3a8a"><span style="display:block;filter:hue-rotate(220deg)">🚂</span><b style="display:block;font-size:1.4rem">Mexican Train Gast</b></button></div>
+<div id="app" hidden>
+<button id="back">‹ Start</button>
+<header><h1>🚂 Mexican Train</h1></header>
+<p id="net" class="r" role="status">Verbinde …</p>
+<section id="next"><div id="chef"></div><small>🍽️ Nächster Spieleabend</small><input data-n="nf" placeholder="Was gibt es? Hier antippen" aria-label="Essen"></section>
+<div class="bar"><select id="year" aria-label="Jahr"><option value="0">2027</option><option value="1">2028</option><option value="2">2029</option><option value="3">2030</option><option value="4">2031</option></select></div>
+<nav><button id="t1" aria-pressed="true">🎲 Spiele</button><button id="t2" aria-pressed="false">🏆 Wertung</button><button id="t3" aria-pressed="false">📚 Archiv</button></nav>
+<section id="arch" hidden></section>
+<section id="play">
+<div class="bar"><select id="month" aria-label="Monat"></select><select id="game" aria-label="Spiel"></select><button id="add">+ Neues Spiel</button></div>
+<div class="bar"><input class="t" type="date" id="date" aria-label="Datum des Spiels"><button id="undo">↶ Rückgängig</button></div>
+<div class="bar"><button id="gadd">👤 Gast dazu</button><button id="gdel">Gast entfernen</button></div>
+<div id="guests"></div>
+<div class="g head" id="head"></div>
+<div id="rounds"></div>
+<div class="g foot" id="foot"></div>
+<input class="t" id="note" placeholder="Notiz zum Spiel" aria-label="Notiz" style="margin-top:10px">
+<div class="bar act"><button id="share">📤 Ergebnis teilen</button><button id="print">🖨️ Drucken</button></div>
+<button id="close" style="width:100%">🔒 Spiel abschließen</button>
+<div id="open" hidden><input class="t" id="code" type="password" inputmode="numeric" placeholder="Passwort zum Entsperren" aria-label="Passwort zum Entsperren"><button id="unlock" style="width:100%">🔓 Entsperren</button></div>
+<p id="info" class="r" role="status"></p>
+
+</section>
+<section id="total" hidden>
+<div id="cup"></div>
+<div id="rank"></div>
+<div id="chart"></div>
+<p id="stats"></p>
+<p class="r">Wenigste Punkte im Schnitt pro Spiel gewinnt.</p>
+<h2>Sicherung</h2>
+<div class="bar"><button id="save">Sicherung kopieren</button><button id="load">Einfügen & laden</button></div>
+<textarea id="box" aria-label="Sicherungstext" placeholder="Zum Wiederherstellen den gesicherten Text hier einfügen"></textarea>
+<div id="msg" role="status"></div>
+</section>
+</div>
+<div id="ask2" role="dialog" hidden><b>Alles eingetragen. Spiel abschließen?</b><button id="yes">🔒 Abschließen</button><button id="no">Noch nicht</button></div>
+<form id="dlg" hidden><b id="what"></b><input class="t" id="rmpw" type="password" inputmode="numeric" placeholder="Passwort zum Entsperren" aria-label="Passwort zum Entsperren"><button>🗑️ Endgültig löschen</button><button type="button" id="stopdel">Abbrechen</button><div id="rmmsg" role="status"></div></form>
+</main>
+<script>
+const P=[["Gudrun","#ef4444"],["Jasmin","#3b82f6"],["Kevin","#22c55e"],["Corinna","#a855f7"],["Uwe","#f97316"]];
+const M="Januar Februar März April Mai Juni Juli August September Oktober November Dezember".split(" ");
+const KEY="mexicantrain2027",$=id=>document.getElementById(id);
+let data={},armed=false;
+try{data=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}window.sync?.()};
+const val=(m,r,p)=>{const v=data[m+"-"+r+"-"+p];return v===undefined||v===""?null:+v};
+function sum(m,p){let s=null;for(let r=0;r<13;r++){const v=val(m,r,p);if(v!==null)s=(s||0)+v}return s}
+const locked=()=>data["t"+cur()+"l"]==="1";
+const esc=t=>String(t).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
+const guests=id=>Math.min(2,+data["t"+id+"c"]||0);
+const cols=id=>[0,1,2,3,4,5,6].slice(0,5+guests(id));
+const info=(p,id=cur())=>p<5?P[p]:[esc(data["t"+id+(p===5?"a":"b")]||"Gast "+(p-4)),p===5?"#0d9488":"#db2777"];
+function done(id){const q=cols(id).filter(p=>sum(id,p)!==null);if(q.length<2)return null;
+for(const p of q)for(let r=0;r<13;r++)if(val(id,r,p)===null)return null;
+const v=q.map(p=>sum(id,p));return{q,min:Math.min(...v),max:Math.max(...v)}}
+const names=(id,d,v)=>d.q.filter(p=>sum(id,p)===v).map(p=>info(p,id)[0]).join(" und ");
+const crown=p=>{const d=done(cur());return !!d&&sum(cur(),p)===d.min};
+const snail=p=>{const d=done(cur());return !!d&&d.max>d.min&&sum(cur(),p)===d.max};
+const place=(id,d,p)=>1+d.q.filter(q=>sum(id,q)<sum(id,p)).length;
+const medal=p=>{const id=cur(),d=done(id);return d&&d.q.includes(p)?platz(place(id,d,p)):""};
+function chef(){for(let y=4;y>=0;y--)for(let m=11;m>=0;m--)for(let g=50;g>=0;g--){const id=1200*y+m+12*g,d=done(id);if(!d)continue;
+const q=d.q.filter(p=>p<5);if(!q.length)continue;const min=Math.min(...q.map(p=>sum(id,p))),w=q.filter(p=>sum(id,p)===min);
+if(d.min<min){$("chef").innerHTML=`<div class="big">👑</div><div class="who">${names(id,d,d.min)}</div>hat gewonnen, ${w.map(p=>P[p][0]).join(" und ")} ${w.length>1?"wünschen":"wünscht"} sich`;return}
+$("chef").innerHTML=`<div class="big">👑</div><div class="who" style="color:${P[w[0]][1]}">${w.map(p=>P[p][0]).join(" und ")}</div>${w.length>1?"haben gewonnen und wünschen":"hat gewonnen und wünscht"} sich`;return}
+$("chef").textContent="Der Sieger sucht das Essen aus"}
+function gaps(){const id=cur();let last=-1;for(let r=0;r<13;r++)if(cols(id).some(p=>val(id,r,p)!==null))last=r;
+document.querySelectorAll("#rounds input").forEach(i=>{const[,r,p]=i.dataset.k.split("-").map(Number);i.classList.toggle("miss",r<last&&val(id,r,p)===null&&sum(id,p)!==null);i.classList.toggle("zero",val(id,r,p)===0)})}
+function extraui(){gaps();if(locked()||!done(cur()))$("ask2").hidden=true;const id=cur(),d=done(id),n=guests(id),l=locked();
+if($("guests").dataset.k!==id+"-"+n){$("guests").dataset.k=id+"-"+n;$("guests").innerHTML=["a","b"].slice(0,n).map((k,i)=>`<input class="t" maxlength="20" data-g="t${id}${k}" placeholder="Name Gast ${i+1}" value="${esc(data["t"+id+k]||"")}">`).join("")}
+document.querySelectorAll("[data-g]").forEach(i=>{i.disabled=l;if(i!==document.activeElement)i.value=data[i.dataset.g]||""});
+$("gadd").hidden=l||n>1;$("gdel").hidden=l||!n;
+document.querySelector("#play").style.setProperty("--n",5+n);chef()}
+function lockui(){const l=locked();document.querySelectorAll("#rounds input").forEach(i=>i.readOnly=l);
+$("date").disabled=$("note").disabled=l;$("close").hidden=l;$("open").hidden=!l;
+if(l)$("undo").disabled=true}
+const card=(p,t)=>`<div class="p" style="--c:${info(p)[1]}">${info(p)[0]}${t===undefined?"":`<b>${t}</b>`}</div>`;
+const cur=()=>+$("month").value+12*+$("game").value+yb();
+function games(){const m=+$("month").value;let n=Math.max(1,+data["g"+(yb()+m)]||1);for(const k in data){const i=parseInt(k,10);if(data[k]!==""&&i%12===m&&Math.floor(i/1200)===+$("year").value)n=Math.max(n,Math.floor(i%1200/12)+1)}return n}
+function fill(g){$("game").innerHTML=Array.from({length:games()},(_,i)=>`<option value="${i}">Spiel ${i+1}</option>`).join("");$("game").value=g;draw()}
+const foot=()=>{const c=cols(cur());$("head").innerHTML="<span></span>"+c.map(p=>card(p)).join("");
+$("foot").innerHTML='<b class="n">🚂</b>'+c.map(p=>card(p,medal(p)+(sum(cur(),p)??"–"))).join("");$("undo").disabled=!hist.some(h=>h[0]);lockui();extraui()};
+function draw(){
+const m=cur();
+$("rounds").innerHTML=Array.from({length:13},(_,r)=>`<div class="g"><b class="n">${12-r}</b>${cols(m).map(p=>[info(p),p]).map(([x,p])=>`<input placeholder="–" style="--c:${x[1]}" inputmode="numeric" maxlength="3" data-k="${m}-${r}-${p}" value="${val(m,r,p)??""}" aria-label="${x[0]}, Doppel ${12-r}">`).join("")}</div>`).join("");
+$("date").value=data["t"+m+"d"]||"";$("note").value=data["t"+m+"n"]||"";
+foot()}
+function extras(s){
+const lead=s.filter(o=>o.n&&o.avg===s[0].avg).map(o=>P[o.p][0]);
+$("cup").innerHTML=lead.length?`<span>🏆</span>${lead.join(" und ")} ${lead.length>1?"führen":"führt"}`:"Noch kein Spiel eingetragen";
+const w=Math.max(...s.map(o=>o.w));let best=null,who=[];
+for(let i=yb();i<yb()+600;i++)P.forEach((x,p)=>{for(let r=0;r<13;r++)if(val(i,r,p)===null)return;const v=sum(i,p);if(best===null||v<best){best=v;who=[x[0]]}else if(v===best&&!who.includes(x[0]))who.push(x[0])});
+$("stats").innerHTML=(w?`Meiste Siege: ${s.filter(o=>o.w===w).map(o=>P[o.p][0]).join(", ")} (${w})<br>`:"")+(best===null?"Bestes Einzelspiel: erst, wenn von Doppel 12 bis Doppel 0 alles eingetragen ist":`Bestes Einzelspiel: ${who.join(", ")} mit ${best} Punkten`)}
+let pick=null;
+const played=()=>{const a=[];for(let m=0;m<12;m++)for(let g=0;g<=50;g++){const id=yb()+m+12*g;if(P.some((_,p)=>sum(id,p)!==null))a.push(id)}return a};
+function chart(){const ids=played();const l=P.map((x,p)=>{const v=ids.map(i=>sum(i,p)).filter(v=>v!==null);return{x,a:v.length?v.reduce((a,b)=>a+b,0)/v.length:null}}).filter(o=>o.a!==null).sort((a,b)=>a.a-b.a);
+const top=Math.max(1,...l.map(o=>o.a));$("chart").innerHTML=l.length?"<h2>Schnitt (kürzer ist besser)</h2>"+l.map(o=>`<div class="bl">${o.x[0]}: ${o.a.toFixed(1).replace(".",",")}<i style="width:${Math.max(2,o.a/top*100)}%;background:${o.x[1]}"></i></div>`).join(""):""}
+function one(){document.querySelector(".me")?.remove();if(pick===null)return;const p=pick;let n=0,t=0;const c=[0,0,0,0,0];const full=[];
+for(const id of played()){const v=sum(id,p);if(v===null)continue;n++;t+=v;const d=done(id);if(d&&d.q.includes(p)){full.push(v);c[Math.min(5,place(id,d,p))-1]++}}
+document.querySelector(`#rank [data-p="${p}"]`).insertAdjacentHTML("afterend",`<div class="me" style="--c:${P[p][1]}"><b>${P[p][0]}</b><br>${c.map((x,i)=>platz(i+1)+" "+x+"×").join(" &nbsp; ")}<br>Spiele: ${n}, Punkte: ${t}${n?`, Schnitt: ${(t/n).toFixed(1).replace(".",",")}`:""}${full.length?`<br>Bestes Spiel: ${Math.min(...full)}<br>Schlechtestes: ${Math.max(...full)}`:""}</div>`)}
+function ranking(){
+const s=P.map((x,p)=>({p,sum:0,n:0,w:0}));
+[...new Set(Object.keys(data).map(k=>parseInt(k,10)).filter(i=>Math.floor(i/1200)===+$("year").value))].forEach(m=>{const t=P.map((x,p)=>sum(m,p)),have=t.filter(v=>v!==null);if(!have.length)return;const min=Math.min(...cols(m).map(p=>sum(m,p)).filter(v=>v!==null));
+t.forEach((v,p)=>{if(v===null)return;s[p].sum+=v;s[p].n++;if(v===min)s[p].w++})});
+s.forEach(o=>o.avg=o.n?o.sum/o.n:Infinity);s.sort((a,b)=>a.avg-b.avg||0);
+extras(s);chart();one();
+$("rank").innerHTML=s.map(o=>`<div class="row" data-p="${o.p}" style="--c:${P[o.p][1]}"><strong>${o.n?1+s.filter(q=>q.avg<o.avg).length+".":"–"}</strong><div><b>${P[o.p][0]}</b><small>${o.sum} Punkte, ${o.n} Spiele, ${o.w} Siege</small></div><b>${o.n?o.avg.toFixed(1).replace(".",","):""}</b></div>`).join("")}
+const yb=()=>1200*+$("year").value;
+const gk=()=>"g"+(yb()+ +$("month").value);
+function archive(){const l=[];for(let m=0;m<12;m++)for(let g=0;g<=50;g++){const id=yb()+m+12*g;if(data["t"+id+"l"]!=="1")continue;const d=done(id),dt=(data["t"+id+"d"]||"").split("-").reverse().join(".");
+l.push(`<button class="arc" data-a="${id}"><b>${M[m]}, Spiel ${g+1}</b> ${dt}<br>${d?`👑 ${names(id,d,d.min)} (${d.min} Punkte)`:"nicht vollständig"}</button><button class="rm" data-rm="${id}">🗑️ Aus dem Archiv löschen</button>`)}
+$("arch").innerHTML=l.join("")||"<p>Noch keine abgeschlossenen Spiele in diesem Jahr.</p>"}
+function tab(n){["play","total","arch"].forEach((x,i)=>{$(x).hidden=i!==n;$("t"+(i+1)).setAttribute("aria-pressed",i===n)});if(n===1)ranking();if(n===2)archive();scrollTo(0,0)}
+$("t1").onclick=()=>tab(0);$("t2").onclick=()=>tab(1);$("t3").onclick=()=>tab(2);
+$("year").value=Math.min(4,Math.max(0,new Date().getFullYear()-2027));
+$("year").onchange=()=>{hist.length=0;fill(0);if(!$("total").hidden)ranking();if(!$("arch").hidden)archive()};
+let kill=null;
+$("stopdel").onclick=()=>$("dlg").hidden=true;
+$("dlg").onsubmit=async e=>{e.preventDefault();const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode($("rmpw").value.trim()));
+if([...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")!=="7552009ac2fc26541029a5b3e8270a5398ca9bca55afae9602d98c987f4366cf"){$("rmmsg").textContent="Passwort falsch.";return}
+const id=kill,m=id%12,g=Math.floor(id%1200/12),key="g"+(id-12*g);
+for(let r=0;r<13;r++)for(let p=0;p<7;p++)delete data[id+"-"+r+"-"+p];for(const k of "abcdnl")delete data["t"+id+k];
+if(g>0&&+data[key]===g+1)data[key]=String(g);$("dlg").hidden=true;hist.length=0;store();fill(0);archive()};
+$("arch").onclick=e=>{const x=e.target.closest("[data-rm]");if(x){kill=+x.dataset.rm;$("what").textContent=M[kill%12]+", Spiel "+(Math.floor(kill%1200/12)+1)+" wirklich löschen?";$("rmpw").value="";$("rmmsg").textContent="";$("dlg").hidden=false;return}
+const b=e.target.closest("[data-a]");if(!b)return;const i=+b.dataset.a;$("month").value=i%12;fill(Math.floor(i%1200/12));tab(0)};
+$("month").innerHTML=M.map((n,i)=>`<option value="${i}">${n}</option>`).join("");
+const now=new Date();$("month").value=now.getFullYear()===2027?now.getMonth():0;
+$("month").onchange=()=>fill(0);$("game").onchange=draw;
+$("add").onclick=()=>{const n=games();data[gk()]=String(n+1);store();fill(n)};
+$("rounds").oninput=e=>{e.target.value=e.target.value.replace(/\D/g,"");if(locked())return;const k=e.target.dataset.k;if(!hist.length||hist[hist.length-1][0]!==k)hist.push([k,data[k]||""]);data[k]=e.target.value;store();foot()};
+const hist=[];
+$("rounds").addEventListener("focusout",()=>hist.push([null]));
+$("undo").onclick=()=>{let h;while((h=hist.pop())&&h[0]===null);if(!h)return;data[h[0]]=h[1];store();const i=parseInt(h[0],10);$("month").value=i%12;$("year").value=Math.floor(i/1200);fill(Math.floor(i%1200/12))};
+$("date").oninput=e=>{data["t"+cur()+"d"]=e.target.value;store()};
+$("note").oninput=e=>{data["t"+cur()+"n"]=e.target.value;store()};
+const next=()=>document.querySelectorAll("[data-n]").forEach(i=>i.value=data[i.dataset.n]||"");
+$("next").oninput=e=>{data[e.target.dataset.n]=e.target.value;store()};
+next();$("next").open=!!(data.nf||data.nw||data.nd);
+let ask=null;
+$("close").onclick=()=>{const id=cur();if(ask!==id){ask=id;$("close").textContent="Wirklich abschließen? Nochmal tippen";setTimeout(()=>{ask=null;$("close").textContent="🔒 Spiel abschließen"},3000);return}
+ask=null;$("close").textContent="🔒 Spiel abschließen";data["t"+id+"l"]="1";hist.length=0;store();foot()};
+$("unlock").onclick=async()=>{const id=cur(),b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode($("code").value.trim()));
+if([...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")!=="7552009ac2fc26541029a5b3e8270a5398ca9bca55afae9602d98c987f4366cf"){$("info").textContent="Passwort falsch.";return}
+delete data["t"+id+"l"];$("code").value="";$("info").textContent="";store();foot()};
+$("month").addEventListener("change",()=>$("info").textContent="");
+const later=new Set();
+let wait;$("rounds").addEventListener("input",()=>{clearTimeout(wait);wait=setTimeout(()=>{const id=cur();if(!locked()&&!later.has(id)&&done(id))$("ask2").hidden=false},1500)});
+$("yes").onclick=()=>{const id=cur();$("ask2").hidden=true;if(!done(id))return;data["t"+id+"l"]="1";hist.length=0;store();foot()};
+$("no").onclick=()=>{later.add(cur());$("ask2").hidden=true};
+$("gadd").onclick=()=>{const id=cur();data["t"+id+"c"]=String(guests(id)+1);store();draw()};
+let off=null;$("gdel").onclick=()=>{const id=cur(),n=guests(id),b=$("gdel");if(off!==id){off=id;b.textContent="Wirklich? Nochmal";setTimeout(()=>{off=null;b.textContent="Gast entfernen"},3000);return}
+off=null;b.textContent="Gast entfernen";for(let r=0;r<13;r++)delete data[id+"-"+r+"-"+(4+n)];delete data["t"+id+(n===1?"a":"b")];data["t"+id+"c"]=String(n-1);hist.length=0;store();draw()};
+$("guests").oninput=e=>{if(locked())return;data[e.target.dataset.g]=e.target.value;store();foot()};
+$("rank").onclick=e=>{const r=e.target.closest("[data-p]");if(!r)return;const p=+r.dataset.p;pick=pick===p?null:p;one()};
+let wl=null,busyw=false;
+async function awake(){const on=!$("app").hidden&&!$("play").hidden&&!document.hidden;
+try{if(on&&!wl&&!busyw){busyw=true;wl=await navigator.wakeLock?.request("screen")||null;wl?.addEventListener("release",()=>wl=null);busyw=false}else if(!on&&wl){await wl.release();wl=null}}catch(e){busyw=false}}
+document.addEventListener("visibilitychange",awake);document.addEventListener("click",()=>setTimeout(awake));
+$("tile").onclick=()=>{if(window.unlocked){$("home").hidden=true;$("app").hidden=false}else{document.querySelector("main").hidden=true;$("lock").hidden=false;$("pin").focus()}};$("lockback").onclick=()=>{$("lock").hidden=true;document.querySelector("main").hidden=false};$("back").onclick=()=>{$("home").hidden=false;$("app").hidden=true};
+$("save").onclick=async()=>{$("box").value=JSON.stringify(data);$("box").select();
+try{await navigator.clipboard.writeText($("box").value);$("msg").textContent="Kopiert. Schick dir den Text z. B. per WhatsApp."}catch(e){$("msg").textContent="Den markierten Text bitte selbst kopieren."}};
+$("load").onclick=()=>{let d;try{d=JSON.parse($("box").value)}catch(e){}
+if(!d||typeof d!=="object"){$("msg").textContent="Bitte zuerst den gesicherten Text ins Feld einfügen.";return}
+if(Object.keys(data).some(k=>/^t\d+l$/.test(k))){$("msg").textContent="Erst alle abgeschlossenen Spiele entsperren.";return}
+if(!armed){armed=true;$("msg").textContent="Das ersetzt alle Punkte. Zum Bestätigen noch einmal tippen.";return}
+armed=false;data={};for(const k in d)if(/^(\d+-\d+-\d|g\d+)$/.test(k))data[k]=String(d[k]).replace(/\D/g,"");else if(/^(t\d+[dnlabc]|n[wfd])$/.test(k))data[k]=String(d[k]);store();fill(0);ranking();next();$("msg").textContent="Sicherung geladen."};
+fill(0);
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getFirestore, doc, onSnapshot, setDoc, deleteField } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+const app=initializeApp({apiKey:"AIzaSyBEt-BsQeidw-LMZpTyGnHTvvJ3G3yY88w",authDomain:"spieleabend-4133e.firebaseapp.com",projectId:"spieleabend-4133e",storageBucket:"spieleabend-4133e.firebasestorage.app",messagingSenderId:"851512433951",appId:"1:851512433951:web:3f30769c3e52506bdf242a"});
+const db=getFirestore(app);let ref,stop;const net=document.getElementById("net");
+const start={...data};let remote={},ready=false;
+const fail=()=>net.textContent="⚠️ Nicht online gespeichert. Bitte Firestore-Regeln prüfen.";
+function push(){if(!ready)return;const c={};
+for(const k in data)if(data[k]!==remote[k])c[k]=data[k];
+for(const k in remote)if(!(k in data))c[k]=deleteField();
+if(Object.keys(c).length)setDoc(ref,c,{merge:true}).catch(fail)}
+function refresh(){const g=+$("game").value,n=games(),a=document.activeElement;
+if($("game").options.length!==n){$("game").innerHTML=Array.from({length:n},(_,i)=>`<option value="${i}">Spiel ${i+1}</option>`).join("");$("game").value=Math.min(g,n-1)}
+const id=cur();if(document.querySelectorAll("#rounds input").length!==13*cols(id).length)draw();document.querySelectorAll("#rounds input").forEach(i=>{const k=id+"-"+i.dataset.k.split("-").slice(1).join("-");i.dataset.k=k;if(i!==a)i.value=data[k]??""});
+for(const [el,k] of [[$("date"),"t"+id+"d"],[$("note"),"t"+id+"n"]])if(el!==a)el.value=data[k]||"";
+document.querySelectorAll("[data-n]").forEach(i=>{if(i!==a)i.value=data[i.dataset.n]||""});
+foot();if(!$("total").hidden)ranking();if(!$("arch").hidden)archive()}
+let gr=null,gon=false;const gnet=$("gnet");
+const gbad=()=>gnet.textContent="⚠️ Nicht online gespeichert.";
+function gsync(){if(!gr)return;const G=window.gget(),o={},v={};
+for(const k of ["n","d","t"]){const x=G[k]??(k==="n"?[]:"");if(JSON.stringify(x)!==JSON.stringify(gr[k]??(k==="n"?[]:"")))o[k]=x}
+for(const k in G.v)if(G.v[k]!==gr.v?.[k])v[k]=G.v[k];for(const k in gr.v||{})if(!(k in G.v))v[k]=deleteField();
+if(Object.keys(v).length)o.v=v;if(Object.keys(o).length)setDoc(doc(db,"mexicantrain","2027"),{gast:o},{merge:true}).catch(gbad)}
+window.gstart=()=>{if(gon)return;gon=true;
+onSnapshot(doc(db,"mexicantrain","2027"),{includeMetadataChanges:true},snap=>{const x=snap.data()?.gast;
+if(!x&&snap.metadata.fromCache)return;
+if(x){gr={n:x.n||[],v:x.v||{},d:x.d||"",t:x.t||""};window.gset(structuredClone(gr))}else{gr={v:{}};gsync()}
+window.gsync=gsync;gnet.textContent=snap.metadata.hasPendingWrites?"☁️ Speichere …":"☁️ Online gespeichert"},()=>{gon=false;gbad()})};
+function show(open){document.querySelector("main").hidden=!open;$("lock").hidden=open}
+async function connect(pin){
+const h=[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(pin)))].map(x=>x.toString(16).padStart(2,"0")).join("");
+if(h!=="c9f5614c4fb86da8a8ba1c0fc8d69b50fbfbed5b72194af8ac1f76461c022ceb"){try{localStorage.removeItem("mt_pin")}catch(e){}show(false);$("wrong").textContent="Passwort falsch.";return}
+show(true);window.unlocked=true;$("home").hidden=true;$("app").hidden=false;$("pin").value="";$("wrong").textContent="";
+stop?.();ready=false;ref=doc(db,"mexicantrain","2027");
+stop=onSnapshot(ref,{includeMetadataChanges:true},snap=>{
+if(!snap.exists()&&snap.metadata.fromCache)return;
+remote=snap.data()||{};delete remote.gast;
+let mine={};
+if(!ready){if(snap.exists()){for(const k in data)if(data[k]!==start[k])mine[k]=data[k]}else mine={...data};ready=true}
+else if(snap.metadata.hasPendingWrites){net.textContent="☁️ Speichere …";}
+data={...remote,...mine};
+try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}
+window.sync=push;push();refresh();show(true)
+if(!snap.metadata.hasPendingWrites)net.textContent=snap.metadata.fromCache?"Offline, wird später übertragen":"☁️ Online gespeichert"},err=>{
+if(err.code!=="permission-denied")return fail();
+ready=false;window.sync=null;show(false);$("wrong").textContent="Firebase lässt den Zugriff nicht zu. Bitte Regeln prüfen."});}
+$("lock").onsubmit=e=>{e.preventDefault();const p=$("pin").value.trim();if(!/^\w+$/.test(p))return;$("wrong").textContent="Prüfe …";connect(p)};
+try{localStorage.removeItem("mt_pin")}catch(e){}
+</script>
+<div id="gz" hidden style="max-width:520px;margin:auto;padding:12px">
+<button id="gback">‹ Zurück</button>
+<form id="gform" style="text-align:center"><h1>👥 Gäste</h1><input class="t" id="gpin" type="password" inputmode="numeric" placeholder="Gäste-Passwort" aria-label="Gäste-Passwort"><button style="width:100%">Öffnen</button><p id="gwrong" role="status"></p></form>
+<div id="gsheet" hidden><header><h1>🚂 Gäste-Abend</h1></header><p id="gnet" class="r" role="status">Verbinde …</p>
+<div id="gcard"></div>
+<div class="bar"><input class="t" type="date" id="gdate" aria-label="Datum"><button id="gundo">↶ Rückgängig</button></div>
+<div class="bar"><button id="padd">+ Spieler</button><button id="pdel">Spieler entfernen</button></div>
+<div class="g head" id="ghead"></div><div id="grows"></div><div class="g foot" id="gfoot"></div>
+<input class="t" id="gnote" placeholder="Notiz zum Abend" aria-label="Notiz">
+<div class="bar act"><button id="gshare">📤 Ergebnis teilen</button><button id="gprint">🖨️ Drucken</button></div>
+<button id="gnew" style="width:100%">Neuer Abend (alles leeren)</button></div>
+</div>
+<script>
+window.platz=r=>["🥇","🥈","🥉","🐢","🐌"][r-1]||r+".";
+window.teile=async(titel,l,b)=>{const old=b.textContent,say=t=>{b.textContent=t;setTimeout(()=>b.textContent=old,2500)};
+if(!l.length)return say("Noch keine Punkte");l.sort((a,c)=>a.t-c.t);
+const text=titel+"\n"+l.map((o,i)=>platz(1+l.filter(x=>x.t<o.t).length)+" "+o.n+": "+o.t).join("\n");
+try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);say("Kopiert")}}catch(e){if(e.name!=="AbortError")say("Ging nicht")}};
+document.getElementById("print").onclick=()=>window.print();
+document.getElementById("share").onclick=()=>{const id=cur(),d=done(id);const l=cols(id).filter(p=>sum(id,p)!==null).map(p=>({n:p<5?P[p][0]:data["t"+id+(p===5?"a":"b")]||"Gast "+(p-4),t:sum(id,p)}));
+window.teile("Mexican Train, "+M[+document.getElementById("month").value]+(d?"":" (Zwischenstand)"),l,document.getElementById("share"))};
+(()=>{const q=i=>document.getElementById(i),C=["#ef4444","#3b82f6","#22c55e","#a855f7","#f97316","#0d9488","#db2777","#ca8a04"];
+let G={n:[],v:{}};try{G=JSON.parse(localStorage.getItem("mt_gast"))||G}catch(e){}
+const keep=()=>{try{localStorage.setItem("mt_gast",JSON.stringify(G))}catch(e){}},save=()=>{keep();window.gsync?.()};
+window.gget=()=>G;window.gset=x=>{G=x;keep();if(q("gsheet").hidden)return;
+if(q("grows").querySelectorAll("input").length!==13*G.n.length){H.length=0;draw();return}
+const a=document.activeElement,put=(i,v)=>{if(i!==a)i.value=v||""};
+q("ghead").querySelectorAll("input").forEach((i,p)=>put(i,G.n[p]));q("grows").querySelectorAll("input").forEach(i=>put(i,G.v[i.dataset.k]));put(q("gdate"),G.d);put(q("gnote"),G.t);totals()};
+const name=p=>G.n[p]||"Spieler "+(p+1),H=[];
+function box(p,sum){const d=document.createElement("div");d.className="p";d.style.setProperty("--c",C[p]);d.textContent=name(p);if(sum!==undefined){const b=document.createElement("b");b.textContent=sum;d.append(b)}return d}
+const lead=t=>Object.assign(document.createElement("b"),{className:"n",textContent:t});
+function totals(){const t=G.n.map((_,p)=>{let s=null,c=0;for(let r=0;r<13;r++){const v=G.v[r+"-"+p];if(v){s=(s||0)+ +v;c++}}return{s,c}});
+const full=t.length>1&&t.every(o=>o.c===13),v=t.map(o=>o.s),min=Math.min(...v),max=Math.max(...v);
+q("gfoot").replaceChildren(lead("🚂"),...t.map((o,p)=>box(p,(full?platz(1+v.filter(x=>x<o.s).length):"")+(o.s??"–"))));
+const c=q("gcard");c.replaceChildren();if(full){const w=t.map((o,p)=>o.s===min?p:null).filter(p=>p!==null);
+const add=(k,x)=>c.append(Object.assign(document.createElement("div"),{className:k,textContent:x}));add("big","👑");add("who",w.map(name).join(" und "));add("",w.length>1?"haben gewonnen":"hat gewonnen");c.lastChild.previousSibling.style.color=C[w[0]]}else c.textContent="Der Sieger erscheint, wenn alles eingetragen ist";
+let last=-1;for(let r=0;r<13;r++)if(t.some((o,p)=>G.v[r+"-"+p]))last=r;
+q("grows").querySelectorAll("input").forEach(i=>{const[r,p]=i.dataset.k.split("-").map(Number);i.classList.toggle("miss",r<last&&!i.value&&t[p].s!==null);i.classList.toggle("zero",i.value!==""&&+i.value===0)});
+q("gundo").disabled=!H.length}
+function draw(){const n=G.n.length;q("gsheet").style.setProperty("--n",n||1);
+q("ghead").replaceChildren(document.createElement("span"),...G.n.map((v,p)=>{const i=Object.assign(document.createElement("input"),{className:"gn",value:v,maxLength:20,placeholder:"Name",ariaLabel:"Name Spieler "+(p+1),oninput:e=>{G.n[p]=e.target.value;save();totals()}});i.style.setProperty("--c",C[p]);return i}));
+q("grows").replaceChildren(...(n?Array.from({length:13},(_,r)=>{const row=document.createElement("div");row.className="g";row.append(Object.assign(document.createElement("b"),{className:"n",textContent:12-r}),...G.n.map((_,p)=>{const i=Object.assign(document.createElement("input"),{inputMode:"numeric",maxLength:3,value:G.v[r+"-"+p]||"",placeholder:"–",oninput:e=>{e.target.value=e.target.value.replace(/\D/g,"");const k=r+"-"+p;if(!H.length||H[H.length-1][0]!==k)H.push([k,G.v[k]||""]);G.v[r+"-"+p]=e.target.value;save();totals()}});i.style.setProperty("--c",C[p]);i.dataset.k=r+"-"+p;return i}));return row}):[]));
+q("gdate").value=G.d||"";q("gnote").value=G.t||"";q("ghead").hidden=q("gfoot").hidden=!n;q("padd").hidden=n>7;q("pdel").hidden=!n;totals()}
+function twice(b,fn){const t=b.textContent;let armed=false;b.onclick=()=>{if(!armed){armed=true;b.textContent="Wirklich? Nochmal tippen";setTimeout(()=>{armed=false;b.textContent=t},3000);return}armed=false;b.textContent=t;fn()}}
+q("padd").onclick=()=>{G.n.push("");save();draw()};
+twice(q("pdel"),()=>{const p=G.n.length-1;G.n.pop();for(let r=0;r<13;r++)delete G.v[r+"-"+p];H.length=0;save();draw()});
+q("gdate").oninput=e=>{G.d=e.target.value;save()};q("gnote").oninput=e=>{G.t=e.target.value;save()};
+q("gundo").onclick=()=>{const h=H.pop();if(!h)return;G.v[h[0]]=h[1];save();draw()};
+twice(q("gnew"),()=>{G.n=[];G.v={};G.d=G.t="";H.length=0;save();draw()});
+q("gprint").onclick=()=>print();
+q("gshare").onclick=()=>{const l=G.n.map((_,p)=>{let t=null;for(let r=0;r<13;r++)if(G.v[r+"-"+p])t=(t||0)+ +G.v[r+"-"+p];return{n:name(p),t}}).filter(o=>o.t!==null);window.teile("Mexican Train Gast",l,q("gshare"))};
+document.querySelectorAll(".gopen").forEach(b=>b.onclick=()=>{document.body.classList.add("gz");q("gz").hidden=false;q("gform").hidden=false;q("gsheet").hidden=true;q("gpin").value="";q("gwrong").textContent=""});
+q("gback").onclick=()=>{document.body.classList.remove("gz");q("gz").hidden=true};
+q("gform").onsubmit=e=>{e.preventDefault();if(q("gpin").value.trim()!=="1234"){q("gwrong").textContent="Passwort falsch.";return}q("gform").hidden=true;q("gsheet").hidden=false;draw();window.gstart?.()}})();
+</script>
+</body>
+</html>
